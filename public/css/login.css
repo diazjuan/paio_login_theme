@@ -1,0 +1,88 @@
+/*
+ * PAHO OPS login theme.
+ *
+ * Colors sampled from the reference OPS login screen. Override these hex values
+ * to retune the palette; they are the single source of brand color for the page.
+ *
+ * @package OpenEMR\Modules\PahoLoginTheme
+ * @license GNU General Public License 3
+ */
+
+:root {
+    --paho-band-blue: #0A65BD;   /* logo band background */
+    --paho-button-blue: #0B57C2; /* primary login button */
+    --paho-accent-blue: #1A73E8; /* tagline underline and links */
+    --paho-tagline-gray: #6C757D;
+    --paho-label-text: #212529;
+    --paho-input-border: #CED4DA;
+    --paho-card-bg: #FFFFFF;
+}
+
+.paho-login-wrap {
+    background-color: #FFFFFF;
+}
+
+.paho-login-card {
+    width: 380px;
+    max-width: 92vw;
+    background-color: var(--paho-card-bg);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Blue band that carries the white OPS logo. */
+.paho-login-band {
+    background-color: var(--paho-band-blue);
+    padding: 1.75rem 1.5rem;
+}
+
+.paho-ops-logo {
+    display: block;
+    max-width: 220px;
+    margin: 0 auto;
+}
+
+/* Per-site logo uploaded via Administration -> Logos (secondary login logo). */
+.paho-site-logo {
+    display: block;
+    max-width: 150px;
+    margin: 0.75rem auto 0;
+}
+
+.paho-login-tagline {
+    color: var(--paho-tagline-gray);
+    padding: 0.85rem 1rem;
+    border-bottom: 2px solid var(--paho-accent-blue);
+}
+
+.paho-login-body {
+    padding: 1.5rem;
+}
+
+.paho-login-body label {
+    color: var(--paho-label-text);
+    font-weight: 600;
+}
+
+.paho-login-body .form-control,
+.paho-login-body input[type="text"],
+.paho-login-body input[type="password"] {
+    border-color: var(--paho-input-border);
+}
+
+.paho-login-body a {
+    color: var(--paho-accent-blue);
+}
+
+/* Primary login button. Targets the core buttons partial. */
+.paho-login-body .btn-primary,
+.paho-login-body button[type="submit"] {
+    background-color: var(--paho-button-blue);
+    border-color: var(--paho-button-blue);
+}
+
+.paho-login-body .btn-primary:hover,
+.paho-login-body button[type="submit"]:hover {
+    background-color: var(--paho-band-blue);
+    border-color: var(--paho-band-blue);
+}
