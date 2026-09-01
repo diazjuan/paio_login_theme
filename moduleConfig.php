@@ -15,6 +15,7 @@ $sessionAllowWrite = true;
 require_once(__DIR__ . "/../../../globals.php");
 
 use OpenEMR\Common\Acl\AclMain;
+use OpenEMR\Common\Session\SessionWrapperFactory;
 use OpenEMR\Core\Header;
 
 if (!AclMain::aclCheckCore('admin', 'super')) {
@@ -22,7 +23,9 @@ if (!AclMain::aclCheckCore('admin', 'super')) {
     exit;
 }
 
-$loginUrl = $GLOBALS['webroot'] . '/interface/login/login.php?site=' . urlencode($_SESSION['site_id'] ?? 'default');
+// OpenEMR 8.3 moved session values out of $_SESSION into the session wrapper.
+$siteId = SessionWrapperFactory::getInstance()->getActiveSession()->get('site_id') ?? 'default';
+$loginUrl = $GLOBALS['webroot'] . '/interface/login/login.php?site=' . urlencode($siteId);
 ?>
 <!DOCTYPE html>
 <html>
