@@ -1,0 +1,35 @@
+/*
+ * Single clinical fields that OpenEMR makes too short for a usual value:
+ *   - name of a medication, allergy or problem (add_edit_issue.php): a cut name hides the dose;
+ *   - date and time of the vital signs (vitals form).
+ *
+ * Exception to the rule that the theme changes no sizes. No colours, so it loads with every
+ * OpenEMR theme. ResultFields says on which screens.
+ *
+ * @package OpenEMR\Modules\PahoLoginTheme
+ * @license GNU General Public License 3
+ */
+
+@media screen {
+    /* The column of a long name grows. The list beside it stays usable and the dates wrap. */
+    #row_titles {
+        min-width: 12rem;
+    }
+
+    /* The name and its search button stay on one line. */
+    .input-group:has(> #form_title) {
+        flex-wrap: nowrap;
+    }
+
+    /* Without field-sizing a longer name ends with "...", and full-values.js shows it on hover. */
+    .input-group > #form_title {
+        field-sizing: content;
+        text-overflow: ellipsis;
+        width: auto;
+    }
+
+    /* 2026-12-01 09:00 has 16 characters; 1.75rem is the padding and border. */
+    #vitalsForm input[name="date"] {
+        min-width: calc(17ch + 1.75rem);
+    }
+}

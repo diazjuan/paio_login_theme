@@ -1,0 +1,48 @@
+{#
+ # Bell, help and user menu of the top bar. Replaces the core template of the same name while the
+ # theme is active; see src/Theme/ShellTemplates.php.
+ #
+ # - user-data-template is the name that main.php uses. username and userdropdown are the ids of
+ #   the core template.
+ # - Every click runs the OpenEMR function that the core template or the patient bar runs.
+ # - messages() is the count of reminders and messages that OpenEMR asks for every minute. It is
+ #   false or empty when there is none.
+ # - #paio-topbar-texts holds the texts for js/topbar.js, because main.php prints the search form.
+ #
+ # @package OpenEMR\Modules\PahoLoginTheme
+ # @license GNU General Public License 3
+ #}
+<script type="text/html" id="user-data-template">
+    <span id="paio-topbar-texts" hidden data-search="{{ 'Search patients...'|paio_xla }}" data-search-help="{{ 'Search by any demographics'|paio_xla }}"></span>
+    <!-- ko with: user -->
+    <button type="button" id="paio-bell" class="paio-topbar-button" title="{{ 'View Messages'|paio_xla }}" data-bind="click: viewMessages">
+        <i class="far fa-bell" aria-hidden="true"></i>
+        <span class="sr-only">{{ 'View Messages'|paio_xlt }}</span>
+        <!-- ko if: messages --><span class="paio-bell-count" data-bind="text: messages"></span><!-- /ko -->
+    </button>
+    <button type="button" id="paio-help" class="paio-topbar-button" title="{{ 'Help'|paio_xla }}" data-bind="click: function() {navigateTab('./../about_page.php', 'About', function() {activateTabByName('About',true);});}">
+        <i class="far fa-question-circle" aria-hidden="true"></i>
+        <span class="sr-only">{{ 'Help'|paio_xlt }}</span>
+    </button>
+    <div id="username-container" class="paio-user dropdown">
+        <button type="button" id="username" class="dropdown-toggle" title="{{ 'User menu'|paio_xla }}" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <span class="paio-avatar" aria-hidden="true">
+                <!-- ko if: fname() && lname() --><span data-bind="text: fname().trim().charAt(0) + lname().trim().charAt(0)"></span><!-- /ko -->
+                <!-- ko ifnot: fname() && lname() --><i class="fas fa-user"></i><!-- /ko -->
+            </span>
+            <span class="paio-user-name" data-bind="text: [fname(), lname()].join(' ').trim() || username()"></span>
+            <i class="fas fa-chevron-down paio-user-arrow" aria-hidden="true"></i>
+        </button>
+        <ul id="userdropdown" class="userfunctions dropdown-menu dropdown-menu-right" aria-labelledby="username">
+            <li class="paio-user-full-name" data-bind="text: [fname(), lname()].join(' ').trim() || username()"></li>
+            <li><button type="button" class="dropdown-item" data-bind="click: editSettings"><i class="fas fa-fw fa-cog" aria-hidden="true"></i>{{ 'Settings'|paio_xlt }}</button></li>
+            <li><button type="button" class="dropdown-item" data-bind="click: changePassword"><i class="fas fa-fw fa-lock" aria-hidden="true"></i>{{ 'Change Password'|paio_xlt }}</button></li>
+            <li><button type="button" class="dropdown-item" data-bind="click: changeMFA"><i class="fas fa-fw fa-key" aria-hidden="true"></i>{{ 'MFA Management'|paio_xlt }}</button></li>
+            <li class="dropdown-divider"></li>
+            <li><button type="button" class="dropdown-item" data-bind="click: function() {navigateTab('./../about_page.php', 'About', function() {activateTabByName('About',true);});}"><i class="fas fa-fw fa-info" aria-hidden="true"></i>{{ 'About'|paio_xlt }} {{ openemr_name|default('')|e('html') }}</button></li>
+            <li class="dropdown-divider"></li>
+            <li><button type="button" class="dropdown-item" data-bind="click: logout"><i class="fas fa-fw fa-sign-out-alt" aria-hidden="true"></i>{{ 'Logout'|paio_xlt }}</button></li>
+        </ul>
+    </div>
+    <!-- /ko -->
+</script>

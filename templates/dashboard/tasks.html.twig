@@ -1,0 +1,50 @@
+{#
+ # Content of the card of open tasks. Values: see TasksCard::values().
+ #
+ # js/dashboard-tasks.js sets data-state on a row. css/dashboard-tasks.css then shows the part whose
+ # data-when has the same name, so every text is here and none in the script.
+ #
+ # @package OpenEMR\Modules\PahoLoginTheme
+ # @license GNU General Public License 3
+ #}
+{% if results == 0 and groups is empty %}
+<p class="paio-card-note">{{ 'No open tasks'|paio_t }}</p>
+{% endif %}
+{% if results > 0 %}
+<button type="button" class="paio-row paio-task-results" data-path="{{ resultsLink.path }}" data-tab="{{ resultsLink.tab }}">
+    <i class="fas fa-fw fa-flask" aria-hidden="true"></i>
+    <span class="paio-row-text">{{ 'Results to review'|paio_t }} (<span class="paio-task-results-count">{{ results }}</span>)</span>
+    <i class="fas fa-chevron-right paio-row-arrow" aria-hidden="true"></i>
+</button>
+{% endif %}
+{% for group in groups %}
+<h3 class="paio-task-group" id="paio-tasks-{{ group.action }}">{{ group.title|paio_t }}</h3>
+<ul class="paio-rows" aria-labelledby="paio-tasks-{{ group.action }}">
+    {% for row in group.rows %}
+    {% set key = group.action ~ '-' ~ row.id %}
+    <li class="paio-task" data-task="{{ key }}" data-action="{{ group.action }}" data-item="{{ row.id }}" data-state="open" tabindex="-1">
+        <label class="paio-task-line">
+            <input type="checkbox" class="paio-task-box" autocomplete="off">
+            <span class="paio-row-text">
+                <span class="paio-row-name">{{ row.title ?: 'No type'|paio_t }}</span>
+                <span class="paio-row-details">{{ row.patient ?: 'No patient'|paio_t }}</span>
+                <span class="paio-row-details">{{ 'From: %name%'|paio_t|replace({'%name%': row.sender}) }} • {% if group.action == 'reminder-done' %}<span{% if row.isOverdue %} class="paio-task-overdue"{% endif %}>{{ (row.isOverdue ? 'Overdue: %date%' : 'Due: %date%')|paio_t|replace({'%date%': row.date}) }}</span>{% else %}{{ row.date }}{% endif %}</span>
+            </span>
+        </label>
+        <div class="paio-task-note" data-when="confirm">
+            <span>{{ 'Mark as done?'|paio_t }}{% if row.isShared %} {{ 'It will be done for all its recipients.'|paio_t }}{% endif %}</span>
+            <button type="button" class="paio-task-confirm">{{ 'Confirm'|paio_t }}</button>
+            <button type="button" class="paio-task-cancel">{{ 'Cancel'|paio_t }}</button>
+        </div>
+        <p class="paio-task-note" data-when="saving" role="status"><i class="fas fa-spinner fa-spin" aria-hidden="true"></i> {{ 'Saving'|paio_t }}</p>
+        <p class="paio-task-note" data-when="done" role="status">{{ 'Marked as done'|paio_t }}</p>
+        <p class="paio-task-note" data-when="closed" role="alert">{{ 'This task was already closed. Nothing was changed.'|paio_t }}</p>
+        <p class="paio-task-note paio-task-error" data-when="failed" role="alert"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i> {{ 'It could not be saved. The task is still open.'|paio_t }}</p>
+        <p class="paio-task-note paio-task-error" data-when="unknown" role="alert"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i> {{ 'There was no answer. Refresh to see if it was saved.'|paio_t }}</p>
+    </li>
+    {% endfor %}
+</ul>
+{% if group.total > group.rows|length %}
+<p class="paio-card-more">{{ 'Showing %shown% of %total%'|paio_t|replace({'%shown%': group.rows|length, '%total%': group.total}) }}</p>
+{% endif %}
+{% endfor %}

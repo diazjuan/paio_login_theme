@@ -1,0 +1,404 @@
+/*
+ * Patient bar, therapy group bar and tab strip of the main screen. Loaded only together with the
+ * grid of sidebar.css.
+ *
+ * The bar tells the user whose record is open. So nothing in it is cut, hidden or shortened: a long
+ * name takes more lines. Both bars have their own text and background colours, as the OpenEMR
+ * themes include dark ones.
+ *
+ * The markup of the bar comes from a core PHP file, patient_data_template.php, so the parts without
+ * a class are selected by position.
+ *
+ * @package OpenEMR\Modules\PahoLoginTheme
+ * @license GNU General Public License 3
+ */
+
+/* Patient bar. No overflow and no z-index: its lists open over the frames. */
+#mainBox > #attendantData {
+    background-color: var(--paio-surface);
+    color: var(--paio-text);
+    padding: 0;
+}
+
+/* The space is on the content: without a patient and without messages the bar has no height. */
+#attendantData > .d-lg-inline-flex {
+    align-items: center;
+    display: flex !important; /* As inline-flex, an empty bar is as high as a line of text. */
+    gap: 0 1.5rem;
+}
+
+#attendantData > .d-lg-inline-flex > div {
+    margin: 0 !important; /* Bootstrap spacing classes use !important, here and below. */
+}
+
+#attendantData > .d-lg-inline-flex > div:first-child {
+    align-items: center;
+    display: flex;
+    flex: 1 1 0 !important;
+    min-width: 0;
+    padding-inline-start: 1rem;
+}
+
+#attendantData > .d-lg-inline-flex > div:nth-child(2),
+#attendantData > .d-lg-inline-flex > div:nth-child(3) {
+    flex: 0 0 auto !important;
+}
+
+#attendantData > .d-lg-inline-flex > div:nth-child(3) {
+    align-items: center;
+    display: flex;
+    flex-direction: row !important;
+    gap: 0.5rem;
+    padding-inline-end: 1rem;
+}
+
+#attendantData > .d-lg-inline-flex > div:first-child > .float-left {
+    flex: 0 0 auto;
+    margin: 0 !important;
+}
+
+#attendantData .patientPicture {
+    margin-block: 0.5rem;
+    margin-inline: 0 0.75rem;
+}
+
+#attendantData .patientPicture img {
+    background-color: var(--paio-surface);
+    border-color: var(--paio-line);
+    border-radius: 0.5rem;
+    height: 3.25rem;
+    object-fit: cover;
+    width: 3.25rem;
+}
+
+#attendantData .form-group {
+    flex: 1 1 0;
+    margin: 0;
+    min-width: 0;
+}
+
+/* Only with a patient: the empty bar keeps no height. */
+#attendantData .form-group > .d-inline {
+    display: block !important; /* The Bootstrap class d-inline would not count the space above. */
+    padding-top: 0.375rem;
+}
+
+#attendantData .form-group > .btn-group {
+    margin-top: 0.375rem;
+}
+
+#attendantData .form-group > .mt-2 {
+    padding-bottom: 0.375rem;
+}
+
+/* Name and number. Config offers three forms: text, large text (h3) and buttons. */
+#attendantData .ptName {
+    color: var(--paio-text) !important;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+#attendantData h3 {
+    font-size: 1.125rem;
+    line-height: 1.3;
+    margin: 0;
+}
+
+#attendantData .ptName:hover {
+    color: var(--paio-primary) !important;
+}
+
+#attendantData .ptName .text-muted {
+    color: inherit !important;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+#attendantData .form-group .fa-times {
+    font-size: 1rem;
+    padding: 0.25rem;
+    color: var(--paio-text-muted) !important;
+}
+
+#attendantData .form-group a:hover .fa-times {
+    color: var(--paio-text) !important;
+}
+
+/* Birth date, age and open encounter */
+#attendantData .form-group .mt-2,
+#attendantData .patientCurrentEncounter {
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    margin-top: 0.125rem !important;
+}
+
+#attendantData .patientCurrentEncounter {
+    font-weight: 600;
+}
+
+#attendantData .patientCurrentEncounter > span {
+    color: var(--paio-text-muted);
+    font-weight: 400;
+}
+
+#attendantData .patientCurrentEncounter a {
+    color: var(--paio-primary) !important;
+}
+
+/* Buttons and lists */
+#attendantData .btn-secondary {
+    background-color: var(--paio-surface);
+    border-color: var(--paio-line);
+    color: var(--paio-text);
+}
+
+#attendantData .btn-secondary:hover,
+#attendantData .show > .btn-secondary {
+    background-color: var(--paio-row-selected);
+    color: var(--paio-text);
+}
+
+#attendantData .btn-secondary:focus {
+    box-shadow: 0 0 0 0.2rem var(--paio-focus-ring);
+}
+
+#attendantData .badge-primary {
+    background-color: var(--paio-primary);
+    color: var(--paio-primary-text);
+}
+
+/* Portal and fax/SMS alerts. They also show without a patient, so the space is on the buttons. */
+#attendantData > .d-lg-inline-flex > div:nth-child(3) > nav {
+    margin-block: 0.25rem;
+}
+
+/* A patient with many encounters gets a list that scrolls, so the oldest one can be reached. */
+#attendantData .dropdown-menu {
+    background-color: var(--paio-surface);
+    border-color: var(--paio-line);
+    color: var(--paio-text);
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+/*
+ * The button is at the end of the bar, so its list opens towards the start. In the position that
+ * Bootstrap calculates, the Review links are outside the window.
+ */
+#attendantData .dropdown-menu[aria-labelledby="pastEncounters"] {
+    inset-inline: auto 0 !important;
+    max-width: calc(100vw - 2rem);
+    top: 100% !important;
+    transform: none !important;
+}
+
+/* Two links side by side in one row per encounter. */
+#attendantData .dropdown-menu[aria-labelledby="pastEncounters"] > li {
+    min-width: 100%;
+}
+
+#attendantData .dropdown-menu[aria-labelledby="pastEncounters"] > li > a:last-child {
+    flex: 0 0 auto;
+    margin-inline-start: auto;
+    width: auto;
+}
+
+#attendantData .dropdown-menu a {
+    color: var(--paio-text);
+}
+
+#attendantData .dropdown-menu a:hover,
+#attendantData .dropdown-menu a:focus {
+    background-color: var(--paio-row-selected);
+    color: var(--paio-text);
+}
+
+#attendantData .dropdown-divider {
+    border-color: var(--paio-line);
+}
+
+/* Therapy group bar, markup of therapy_group_template.html.twig */
+#attendantData > div:not(.d-lg-inline-flex) {
+    align-items: center;
+    display: flex;
+    gap: 0.5rem 1.5rem;
+    padding: 0.5rem 1rem;
+}
+
+#attendantData .patientDataColumn {
+    float: none;
+    width: auto;
+}
+
+#attendantData .patientDataColumn:first-child {
+    align-items: center;
+    display: flex;
+    flex: 1 1 0;
+    gap: 0.75rem;
+    min-width: 0;
+}
+
+#attendantData .patientInfo {
+    min-width: 0;
+    padding: 0;
+}
+
+#attendantData .patientDataColumn:nth-child(2) {
+    flex: 0 0 auto;
+}
+
+#attendantData .patientDataColumn .btn-link {
+    color: var(--paio-primary) !important;
+}
+
+/* A line break before the list of past encounters; the list stays in the line. */
+#attendantData .patientDataColumn > br {
+    display: none;
+}
+
+#attendantData .messagesColumn {
+    flex: 0 0 auto;
+    float: none;
+    padding: 0;
+}
+
+/* Tab strip */
+#mainBox > #tabs_div {
+    background-color: var(--paio-canvas);
+    border-top: 1px solid var(--paio-line);
+    color: var(--paio-text);
+    padding: 0 !important;
+}
+
+/*
+ * Tabs that do not fit go to the next line, so each one is in sight. After three lines the strip
+ * scrolls, or many tabs would push the page down.
+ */
+#tabs_div > .tabControls {
+    border-bottom: 1px solid var(--paio-line);
+    flex-wrap: wrap;
+    gap: 0 0.125rem;
+    max-height: 6.5rem;
+    overflow: hidden auto;
+    padding: 0.25rem 0.5rem 0;
+}
+
+#tabs_div .tabsNoHover {
+    border: 0;
+}
+
+/* The arrow that hides the patient bar */
+#tabs_div .tabControls > .tabsNoHover:first-child {
+    align-items: center;
+    display: flex;
+    flex: 0 0 auto;
+    height: 2rem;
+    width: auto !important;
+}
+
+#tabs_div #patient_caret {
+    color: var(--paio-text-muted);
+    cursor: pointer;
+    font-size: 1.125rem;
+    margin: 0;
+    padding: 0.25rem 0.5rem;
+}
+
+#tabs_div #patient_caret:hover {
+    color: var(--paio-text);
+}
+
+/* Empty element that fills the line in the standard look. Here it would take a line of its own. */
+#tabs_div .tabControls > .tabsNoHover:last-child:empty {
+    display: none;
+}
+
+#tabs_div .tabSpan {
+    align-items: center;
+    background-color: var(--paio-surface) !important;
+    border: 1px solid var(--paio-line);
+    border-bottom: 0;
+    border-radius: 0.375rem 0.375rem 0 0;
+    box-shadow: inset 0 2px 0 var(--paio-primary);
+    color: var(--paio-text);
+    display: flex;
+    flex: 0 1 auto;
+    font-size: 0.875rem;
+    font-weight: 600;
+    height: 2rem;
+    max-width: 100%;
+    padding-block: 0;
+    padding-inline: 0.75rem 0.375rem;
+}
+
+#tabs_div .tabSpan.tabsNoHover {
+    background-color: transparent !important;
+    border-color: transparent;
+    box-shadow: none;
+    font-weight: 400;
+}
+
+#tabs_div .tabSpan.tabsNoHover:hover {
+    background-color: var(--paio-row-selected) !important;
+}
+
+#tabs_div .tabTitle {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#tabs_div .tabTitle.tabHidden {
+    color: var(--paio-text-muted);
+}
+
+/* Refresh, lock and close. The space around the icon is part of the target. */
+#tabs_div .tabSpan .fa {
+    align-items: center;
+    color: var(--paio-text-muted);
+    display: inline-flex;
+    flex: 0 0 auto;
+    height: 1.5rem;
+    justify-content: center;
+    margin: 0 !important;
+    width: 1.5rem;
+}
+
+#tabs_div .tabSpan .fa:hover,
+#tabs_div .tabSpan .fa-lock {
+    color: var(--paio-primary);
+}
+
+/*
+ * OpenEMR makes the frames as high as the window from 768 px down. Under the bars their end would
+ * be out of reach.
+ */
+@media (max-width: 768px) {
+    #mainFrames_div > #framesDisplay > div {
+        height: auto;
+    }
+}
+
+/* Narrow windows: encounter and alerts go below the name, which keeps the whole width. */
+@media (max-width: 991.98px) {
+    #attendantData > div {
+        flex-wrap: wrap;
+    }
+
+    #attendantData > .d-lg-inline-flex > div:first-child,
+    #attendantData .patientDataColumn:first-child {
+        flex: 1 0 100% !important;
+    }
+
+    #attendantData > .d-lg-inline-flex > div:nth-child(2) {
+        padding-bottom: 0.5rem;
+        padding-inline-start: 1rem;
+    }
+
+    #attendantData .dropdown-menu[aria-labelledby="pastEncounters"] {
+        inset-inline: 0 auto !important;
+    }
+}

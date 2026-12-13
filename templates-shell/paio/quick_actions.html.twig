@@ -1,0 +1,20 @@
+{#
+ # Quick actions, included by the menu template of the sidebar.
+ #
+ # Hidden until js/quick-actions.js is ready, so there is never a button without a function. The
+ # script shows New Patient when the menu has that entry, and enables New Note with a patient.
+ # js/patient-check.js reads its message from here, also while the section is hidden.
+ #
+ # @package OpenEMR\Modules\PahoLoginTheme
+ # @license GNU General Public License 3
+ #}
+<section class="paio-quick" id="paio-quick" aria-labelledby="paio-quick-title" data-patient-error="{{ 'The visit was not opened because the selected patient could not be confirmed. Open the patient again.'|paio_xla }}" hidden>
+    <h2 class="paio-quick-title" id="paio-quick-title">{{ 'Quick Actions'|paio_xlt }}</h2>
+    <button type="button" class="paio-quick-action paio-quick-main" data-action="patient" title="{{ 'New Patient'|paio_xla }}" hidden><i class="fas fa-fw fa-user-plus paio-quick-icon" aria-hidden="true"></i><span class="paio-quick-text">{{ 'New Patient'|paio_xlt }}</span></button>
+    {% if paio_may_add_appointment|default(false) %}
+    <button type="button" class="paio-quick-action" data-action="appointment" title="{{ 'New Appointment'|paio_xla }}"><i class="fas fa-fw fa-calendar-plus paio-quick-icon" aria-hidden="true"></i><span class="paio-quick-text">{{ 'New Appointment'|paio_xlt }}</span></button>
+    {% endif %}
+    {% if paio_may_add_note|default(false) %}
+    <button type="button" class="paio-quick-action" data-action="note" title="{{ 'New Note'|paio_xla }}" data-hint="{{ 'Select a patient first'|paio_xla }}" disabled hidden><i class="fas fa-fw fa-file-medical paio-quick-icon" aria-hidden="true"></i><span class="paio-quick-text">{{ 'New Note'|paio_xlt }}<small class="paio-quick-hint">{{ 'Select a patient first'|paio_xlt }}</small></span></button>
+    {% endif %}
+</section>

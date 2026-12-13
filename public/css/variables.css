@@ -1,0 +1,73 @@
+/*
+ * Colours of the PAIO theme. Every other stylesheet of the theme uses these variables and holds no
+ * colour value of its own. The values come from the reference image of the design.
+ *
+ * The login page has its own colours in login.css, because the theme can be off there.
+ *
+ * @package OpenEMR\Modules\PahoLoginTheme
+ * @license GNU General Public License 3
+ */
+
+:root {
+    /* Navigation: dark background, light text */
+    --paio-nav-bg: #0D204A;
+    --paio-nav-text: #FFFFFF;
+    --paio-nav-text-muted: #C3CDE2;
+    --paio-nav-active-bg: #2462D0;
+    --paio-nav-line: #33456E;
+    --paio-nav-text-disabled: #8C9CBF;
+    --paio-nav-hover-bg: #1B3263;
+    --paio-nav-accent: #2DD4BF;
+    --paio-nav-focus: #8FB6FF;
+
+    /* Primary actions. White text has a contrast of at least 4.5 to 1 on the first three. */
+    --paio-primary: #1F5FD0;
+    --paio-primary-hover: #1A50B0;
+    --paio-primary-active: #164596;
+    --paio-primary-text: #FFFFFF;
+    --paio-focus-ring: rgba(31, 95, 208, 0.45);
+
+    /* Page */
+    --paio-canvas: #F2F5FA;
+    --paio-surface: #FFFFFF;
+    --paio-text: #101B33;
+    --paio-text-muted: #55617A;
+    --paio-line: #DCE3EE;
+    --paio-row-selected: #E3EFFD;
+
+    /* Screens inside tabs: headings of form sections and of tables, with dark text */
+    --paio-section: #DDE6F4;
+    --paio-table-head: #E9EFF9;
+
+    /* Top bar: border of the search field, and the count on the bell with white text */
+    --paio-line-strong: #B4C0D3;
+    --paio-shadow: rgba(16, 27, 51, 0.08);
+    --paio-alert: #C81E1E;
+
+    /* Icon and line, background, and circle of a dashboard counter. A counter can set its own. */
+    --paio-counter-color: var(--paio-primary);
+    --paio-counter-bg: var(--paio-surface);
+    --paio-counter-circle: var(--paio-row-selected);
+
+    /* Counters of the dashboard: icon and line, background, circle behind the icon */
+    --paio-appointments: #1F5FD0;
+    --paio-appointments-bg: #E9F2FE;
+    --paio-appointments-circle: #D3E5FC;
+    --paio-tasks: #15803D;
+    --paio-tasks-bg: #E6F7EA;
+    --paio-tasks-circle: #CBEED4;
+    --paio-results: #5B21B6;
+    --paio-results-bg: #F1ECFD;
+    --paio-results-circle: #E2D8FB;
+    --paio-messages: #C2410C;
+    --paio-messages-bg: #FEF1E7;
+    --paio-messages-circle: #FCDFC9;
+
+    /* Page behind the open sidebar on small screens */
+    --paio-backdrop: rgba(16, 27, 51, 0.45);
+
+    /* Main screen grid, set in sidebar.css. Not colours. */
+    --paio-topbar-height: 4rem;
+    --paio-sidebar-width: 16.25rem;
+    --paio-sidebar-icons-width: 4rem;
+}

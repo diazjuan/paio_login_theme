@@ -1,0 +1,92 @@
+/*
+ * Results of procedures (interface/orders/orders_results.php): name, abnormal flag, value, units
+ * and range are wide enough to read. OpenEMR shrinks the fields with the page, so 600 can read as
+ * 6 on a screen where results are signed. The table scrolls to the side when there is no room;
+ * the page does not.
+ *
+ * Exception, decided for this screen, to the rule that the theme changes no sizes. It holds no
+ * colours, so it loads with every OpenEMR theme. ResultFields adds it to this screen only.
+ *
+ * @package OpenEMR\Modules\PahoLoginTheme
+ * @license GNU General Public License 3
+ */
+
+@media screen {
+    /* The only .table-hover of the form. Its body becomes the table, so the rows fill the width. */
+    form > .table-hover {
+        display: block;
+        overflow-x: auto;
+    }
+
+    form > .table-hover > tbody {
+        display: table;
+        width: 100%;
+    }
+
+    /* Less empty space and the small Bootstrap text size, so that the value is in view on opening. */
+    form > .table-hover > tbody > tr > td {
+        padding-left: 0.15rem;
+        padding-right: 0.15rem;
+    }
+
+    /*
+     * Dates, codes and specimen stay about as narrow as OpenEMR makes them, to leave the room to
+     * the result. A cut text ends with "..." and full-values.js shows all of it on hover.
+     */
+    form > .table-hover .form-control {
+        font-size: 0.875rem;
+        min-width: clamp(2.6rem, 6vw - 1.8rem, 3.6rem); /* least in a 1180 px window, most from 1440 px */
+        padding-left: 0.35rem;
+        padding-right: 0.35rem;
+        text-overflow: ellipsis;
+    }
+
+    /*
+     * These grow with their text, up to a limit that keeps one long comment from pushing the
+     * other columns out of view. Browsers without field-sizing use the minimum widths.
+     * "ch" is the width of a digit; 1rem covers padding and border.
+     */
+    form > .table-hover [name^="form_result_text["] {
+        field-sizing: content;
+        max-width: calc(34ch + 1rem);
+        min-width: calc(16ch + 1rem);
+    }
+
+    /* 1234.56, POSITIVO. Each field has its own width, so a long value does not stretch the others. */
+    form > .table-hover [name^="form_result_result["] {
+        field-sizing: content;
+        max-width: calc(30ch + 1rem);
+        min-width: calc(9ch + 1rem);
+        width: auto;
+    }
+
+    /* mg/dL, 10*3/uL */
+    form > .table-hover [name^="form_result_units["] {
+        field-sizing: content;
+        max-width: calc(20ch + 1rem);
+        min-width: calc(7ch + 1rem);
+    }
+
+    /* 135.0 - 145.0 */
+    form > .table-hover [name^="form_result_range["] {
+        field-sizing: content;
+        max-width: calc(30ch + 1rem);
+        min-width: calc(12ch + 1rem);
+    }
+
+    /* Lists: as wide as the chosen entry, or as the longest one without field-sizing. */
+    form > .table-hover select.form-control {
+        field-sizing: content;
+        min-width: 100%;
+        width: auto;
+    }
+
+    /*
+     * The name stays in view while the table scrolls, so that no value is read on its own.
+     */
+    form > .table-hover td:has(> [name^="form_result_text["]) {
+        left: 0;
+        position: sticky;
+        z-index: 1;
+    }
+}

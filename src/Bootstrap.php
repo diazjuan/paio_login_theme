@@ -1,13 +1,10 @@
 <?php
 
 /**
- * Bootstrap class for the PAHO OPS Login Theme module.
+ * Connects the module to OpenEMR through core events. No core file is changed.
  *
- * Subscribes to two OpenEMR core events to restyle the login page without
- * touching core files:
- *   - TwigEnvironmentEvent::EVENT_CREATED  -> register this module's template dir
- *   - TemplatePageEvent::RENDER_EVENT      -> on the login page, swap to the
- *     module template and lock the OPS logo + stylesheet.
+ * The login branding and the Config section are always connected. The areas of the theme are
+ * connected only while the theme is active.
  *
  * @package OpenEMR\Modules\PahoLoginTheme
  * @license GNU General Public License 3
@@ -15,113 +12,100 @@
 
 namespace OpenEMR\Modules\PahoLoginTheme;
 
-use OpenEMR\Events\Core\TemplatePageEvent;
-use OpenEMR\Events\Core\TwigEnvironmentEvent;
+use OpenEMR\Modules\PahoLoginTheme\Area\BaseLook;
+use OpenEMR\Modules\PahoLoginTheme\Area\DashboardTab;
+use OpenEMR\Modules\PahoLoginTheme\Area\InnerScreens;
+use OpenEMR\Modules\PahoLoginTheme\Area\MenuGroups;
+use OpenEMR\Modules\PahoLoginTheme\Area\QuickActions;
+use OpenEMR\Modules\PahoLoginTheme\Area\ResultFields;
+use OpenEMR\Modules\PahoLoginTheme\Area\ShellArea;
+use OpenEMR\Modules\PahoLoginTheme\Area\Sidebar;
+use OpenEMR\Modules\PahoLoginTheme\Area\Tabs;
+use OpenEMR\Modules\PahoLoginTheme\Area\ThemeArea;
+use OpenEMR\Modules\PahoLoginTheme\Area\TopBar;
+use OpenEMR\Modules\PahoLoginTheme\Core\Guard;
+use OpenEMR\Modules\PahoLoginTheme\Login\LoginBranding;
+use OpenEMR\Modules\PahoLoginTheme\Settings\SettingsSection;
+use OpenEMR\Modules\PahoLoginTheme\Theme\ShellTemplates;
+use OpenEMR\Modules\PahoLoginTheme\Theme\ThemeStateReader;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 
 class Bootstrap
 {
-    /** Page name fired by interface/login/login.php (used to filter the event). */
-    private const LOGIN_PAGE_NAME = 'login/login.php';
-
-    /** Module template (relative to the prepended template path) used for login. */
-    private const LOGIN_TEMPLATE = 'login/paho_ops_login.html.twig';
-
-    /** @var EventDispatcherInterface */
-    private $eventDispatcher;
+    /**
+     * Areas of the theme. Their stylesheets load in this order.
+     *
+     * @var list<class-string<ThemeArea>>
+     */
+    private const AREAS = [
+        BaseLook::class,
+        InnerScreens::class,
+        ResultFields::class,
+    ];
 
     /**
-     * Deployed module directory name under custom_modules/.
+     * Parts of the new main screen, used all together or not at all. Their stylesheets load in this
+     * order, after those of AREAS.
      *
-     * Derived at runtime rather than hardcoded: a staging checkout may use a
-     * different folder name than the repo, and a hardcoded value would produce
-     * 404s for the bundled CSS/logo. __DIR__ is the src/ folder, so its parent's
-     * basename is the real module directory.
-     *
-     * @var string
+     * @var list<class-string<ShellArea>>
      */
-    private $moduleDirectoryName;
+    private const SHELL_AREAS = [
+        Sidebar::class,
+        MenuGroups::class,
+        TopBar::class,
+        Tabs::class,
+        QuickActions::class,
+    ];
 
-    public function __construct(EventDispatcherInterface $eventDispatcher)
+    public function __construct(private readonly EventDispatcherInterface $eventDispatcher)
     {
-        $this->eventDispatcher = $eventDispatcher;
-        $this->moduleDirectoryName = basename(dirname(__DIR__));
     }
 
     /**
-     * Register event listeners with the dispatcher.
-     *
-     * @return void
+     * Register the event listeners. Never throws: an area that fails to register is logged and the
+     * others still work.
      */
     public function subscribeToEvents(): void
     {
-        $this->eventDispatcher->addListener(
-            TwigEnvironmentEvent::EVENT_CREATED,
-            [$this, 'registerTwigTemplates']
-        );
-        $this->eventDispatcher->addListener(
-            TemplatePageEvent::RENDER_EVENT,
-            [$this, 'onTemplatePage']
-        );
-    }
-
-    /**
-     * Add this module's templates directory to the Twig loader so the login
-     * template can be resolved by name.
-     *
-     * @param TwigEnvironmentEvent $event
-     * @return void
-     */
-    public function registerTwigTemplates(TwigEnvironmentEvent $event): void
-    {
-        $templatesPath = $GLOBALS['fileroot']
-            . '/interface/modules/custom_modules/'
-            . $this->moduleDirectoryName . '/templates';
-
-        try {
-            $event->getTwigEnvironment()->getLoader()->prependPath($templatesPath);
-        } catch (\Exception $e) {
-            // A failed path registration would make the login template
-            // unresolvable; log and fall back to the core login page.
-            error_log('[PAHO OPS Login Theme] Twig path registration failed: ' . $e->getMessage());
+        (new LoginBranding())->subscribe($this->eventDispatcher);
+        (new SettingsSection())->subscribe($this->eventDispatcher);
+        $state = ThemeStateReader::read();
+        if (!$state->isDashboardActive()) {
+            DashboardTab::subscribeOff($this->eventDispatcher);
         }
-    }
-
-    /**
-     * On the login page only, switch to the module template and inject the
-     * locked OPS branding (logo URL + stylesheet URL). Existing twig variables
-     * are preserved because setTwigVariables() merges.
-     *
-     * @param TemplatePageEvent $event
-     * @return void
-     */
-    public function onTemplatePage(TemplatePageEvent $event): void
-    {
-        if ($event->getPageName() !== self::LOGIN_PAGE_NAME) {
+        if (!$state->isThemeActive()) {
             return;
         }
-
-        $event->setTwigTemplate(self::LOGIN_TEMPLATE);
-        $event->setTwigVariables([
-            'pahoLoginCssUrl' => $this->publicAssetUrl('css/login.css'),
-            // Lock the OPS logo regardless of per-site logo-manager settings.
-            'primaryLogo' => $this->publicAssetUrl('img/ops-logo.png'),
-            'displayPrimaryLogo' => true,
-        ]);
+        foreach (self::AREAS as $area) {
+            try {
+                (new $area())->subscribe($this->eventDispatcher);
+            } catch (\Throwable $e) {
+                Guard::log($area, $e);
+            }
+        }
+        try {
+            $areas = [...self::SHELL_AREAS, ...($state->isDashboardActive() ? [DashboardTab::class] : [])];
+            $this->subscribeShell(ShellTemplates::fromOpenEmr(), $areas);
+        } catch (\Throwable $e) {
+            Guard::log('Main screen', $e);
+        }
     }
 
     /**
-     * Build a web URL for a file under this module's public/ directory.
+     * An area that fails to register leaves the user with the complete standard main screen.
      *
-     * @param string $relativePath Path under public/, e.g. "css/login.css".
-     * @return string Absolute web path honoring the install's webroot.
+     * @param list<class-string<ShellArea>> $areas
      */
-    private function publicAssetUrl(string $relativePath): string
+    private function subscribeShell(ShellTemplates $shell, array $areas): void
     {
-        $webroot = $GLOBALS['webroot'] ?? '';
-        return $webroot
-            . '/interface/modules/custom_modules/'
-            . $this->moduleDirectoryName
-            . '/public/' . $relativePath;
+        foreach ($areas as $area) {
+            try {
+                (new $area())->subscribe($this->eventDispatcher, $shell);
+            } catch (\Throwable $e) {
+                $shell->reject();
+                Guard::log($area, $e);
+            }
+        }
+        $shell->subscribe($this->eventDispatcher);
     }
 }

@@ -1,0 +1,31 @@
+{#
+ # Content of the card of the appointments of today. Values: see AppointmentsCard::values(). The date
+ # tells which day the list is for when the page stays open overnight.
+ #
+ # @package OpenEMR\Modules\PahoLoginTheme
+ # @license GNU General Public License 3
+ #}
+<p class="paio-card-date">{{ date }}</p>
+{% if rows is empty %}
+<p class="paio-card-note">{{ 'No appointments for today'|paio_t }}</p>
+{% else %}
+<ul class="paio-rows">
+    {% for row in rows %}
+    <li>
+        <button type="button" class="paio-row" data-patient="{{ row.pid }}" title="{{ 'Open the chart'|paio_t }}">
+            <span class="paio-row-mark"{% if row.color %} style="background-color: {{ row.color }}"{% endif %}></span>
+            <span class="paio-row-time">{{ row.time }}</span>
+            <span class="paio-row-text">
+                <span class="paio-row-name">{{ row.name }}</span>
+                {% set age = row.age matches '/^\\d+$/' ? row.age ~ ' ' ~ 'years old'|paio_t : row.age %}
+                <span class="paio-row-details">{{ [row.category, age, row.sex]|filter(part => part != '')|join(' • ') }}</span>
+            </span>
+            <i class="fas fa-chevron-right paio-row-arrow" aria-hidden="true"></i>
+        </button>
+    </li>
+    {% endfor %}
+</ul>
+{% if total > rows|length %}
+<p class="paio-card-more">{{ 'Showing the first %shown% of %total% appointments'|paio_t|replace({'%shown%': rows|length, '%total%': total}) }}</p>
+{% endif %}
+{% endif %}

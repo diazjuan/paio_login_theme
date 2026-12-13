@@ -1,0 +1,208 @@
+/*
+ * Screens inside tabs and dialogs: page background, cards, table headers, section headings, tab
+ * strips and the parts where OpenEMR uses its own blue.
+ *
+ * Rules of this file, checked by tests/Css/ScreensTest.php:
+ *   - Colours only. Nothing here changes size, position or visibility. The one exception is the
+ *     visit toolbar, which may wrap to a second line so that no button leaves the page.
+ *   - Only neutral greys and the OpenEMR blue are replaced. Red, orange, yellow, green and teal
+ *     carry a clinical or warning meaning and stay as OpenEMR sets them. So do link colours, which
+ *     also appear on calendar events.
+ *   - Everything is inside "@media screen", so printed pages stay as they are.
+ *
+ * InnerScreens loads this file only with the light OpenEMR themes.
+ *
+ * @package OpenEMR\Modules\PahoLoginTheme
+ * @license GNU General Public License 3
+ */
+
+@media screen {
+    /* Several OpenEMR screens read this variable in their own styles. */
+    :root {
+        --primary: var(--paio-primary);
+    }
+
+    html,
+    body {
+        background-color: var(--paio-canvas);
+        color: var(--paio-text);
+    }
+
+    /* OpenEMR grey is too light on this background. !important: OpenEMR uses it too. */
+    .text-muted {
+        color: var(--paio-text-muted) !important;
+    }
+
+    /*
+     * Grey texts of the module paho-openemr-dor-inter, which lie on the page background. "body" is
+     * needed because the stylesheet of that module loads after this one.
+     */
+    body .paio-dor-head small,
+    body .paio-dor-hint,
+    body .paio-dor-lines dt,
+    body .paio-dor-item-type,
+    body .paio-dor-children-title,
+    body .paio-dor-import-locked td {
+        color: var(--paio-text-muted);
+    }
+
+    /* Cards */
+    .card {
+        border-color: var(--paio-line);
+    }
+
+    /*
+     * Table headers. Rows and cells that bring their own background are left out, because a
+     * background here would cover it.
+     */
+    .table > thead:not(.thead-dark):not([class*="bg-"]):not([class*="table-"]) > tr:not([class*="bg-"]):not([class*="table-"]):not([style*="background"]):not([bgcolor]) > th:not([class*="bg-"]):not([class*="table-"]):not([style*="background"]):not([bgcolor]) {
+        background-color: var(--paio-table-head);
+    }
+
+    .table td,
+    .table th,
+    .table thead th {
+        border-color: var(--paio-line);
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: var(--paio-row-selected);
+    }
+
+    /* Headings of form sections. !important: OpenEMR uses it on the same selector. */
+    legend {
+        background-color: var(--paio-section) !important;
+    }
+
+    /* Dark headings: patient form sections, procedure order, payments */
+    .bg-dark,
+    .card-header.bg-secondary {
+        background-color: var(--paio-nav-bg) !important;
+    }
+
+    .thead-dark th,
+    .table .thead-dark th,
+    .table-dark th {
+        background-color: var(--paio-nav-bg);
+        border-color: var(--paio-nav-line);
+    }
+
+    /* Tab strips. The list at the left of Config has the same class on a white background. */
+    ul.tabNav:not(#oe-nav-ul) {
+        background: var(--paio-primary);
+    }
+
+    ul.tabNav:not(#oe-nav-ul) li:not(.current) > a {
+        color: var(--paio-primary-text);
+    }
+
+    ul.tabNav li.current a,
+    #oe-nav-ul.tabNav li.current,
+    #oe-nav-ul.tabNav .current a,
+    #oe-nav-ul.tabNav a:hover,
+    .oe-global-tab-heading {
+        color: var(--paio-primary);
+    }
+
+    #oe-nav-ul.tabNav a {
+        border-left-color: var(--paio-primary);
+    }
+
+    #globals-div .tabContainer,
+    #oe-nav-ul.tabNav .current a {
+        border-color: var(--paio-primary);
+    }
+
+    .nav-tabs {
+        border-bottom-color: var(--paio-line);
+    }
+
+    .nav-pills .nav-link.active,
+    .nav-pills .show > .nav-link {
+        background-color: var(--paio-primary);
+        color: var(--paio-primary-text);
+    }
+
+    /* Calendar. Event colours come from the category and the status and are not touched. */
+    .providerheader,
+    .week_currday,
+    #datePicker .tdDatePickerHighlightCurrent {
+        background-color: var(--paio-primary);
+        color: var(--paio-primary-text);
+    }
+
+    .chevron_color,
+    .link_selected,
+    .link_selected:visited {
+        color: var(--paio-primary);
+    }
+
+    .currentview {
+        border-color: var(--paio-primary);
+    }
+
+    /* Places where OpenEMR uses its blue for "selected" or "main" */
+    .bg-primary {
+        background-color: var(--paio-primary) !important;
+    }
+
+    .border-primary {
+        border-color: var(--paio-primary) !important;
+    }
+
+    .text-primary {
+        color: var(--paio-primary) !important;
+    }
+
+    a.text-primary:hover,
+    a.text-primary:focus {
+        color: var(--paio-primary-hover) !important;
+    }
+
+    .badge-primary,
+    .dropdown-item.active,
+    .dropdown-item:active,
+    .list-group-item.active,
+    .page-item.active .page-link,
+    .select2-container--bootstrap4 .select2-results__option--highlighted,
+    .select2-container--bootstrap4 .select2-results__option--highlighted.select2-results__option[aria-selected="true"] {
+        background-color: var(--paio-primary);
+        border-color: var(--paio-primary);
+        color: var(--paio-primary-text);
+    }
+
+    .custom-control-input:checked ~ .custom-control-label::before {
+        background-color: var(--paio-primary);
+        border-color: var(--paio-primary);
+    }
+
+    .btn-outline-primary {
+        border-color: var(--paio-primary);
+        color: var(--paio-primary);
+    }
+
+    .btn-outline-primary:hover,
+    .btn-outline-primary:not(:disabled):not(.disabled):active,
+    .btn-outline-primary:not(:disabled):not(.disabled).active,
+    .show > .btn-outline-primary.dropdown-toggle {
+        background-color: var(--paio-primary);
+        border-color: var(--paio-primary);
+        color: var(--paio-primary-text);
+    }
+
+    /* Field in use. Fields marked as wrong keep the red ring of OpenEMR. */
+    .form-control:focus:not(.is-invalid):not(.is-valid) {
+        border-color: var(--paio-primary);
+        box-shadow: 0 0 0 0.1rem var(--paio-focus-ring);
+    }
+
+    /*
+     * Visit toolbar (forms.php, inside "body > nav"). OpenEMR keeps it on one line, so with the
+     * sidebar open the Delete button lies outside the page. Order and size stay the same.
+     */
+    nav > .navbar.navbar-expand-lg,
+    nav > .navbar.navbar-expand-lg > .navbar-collapse,
+    nav > .navbar.navbar-expand-lg > .navbar-collapse > .navbar-nav {
+        flex-wrap: wrap;
+    }
+}

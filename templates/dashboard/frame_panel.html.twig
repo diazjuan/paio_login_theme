@@ -1,0 +1,19 @@
+{#
+ # Frame of a card with a list. The element with data-part="content" gets the content of the card.
+ # The two template elements hold what it shows while the card loads and after an error.
+ #
+ # @package OpenEMR\Modules\PahoLoginTheme
+ # @license GNU General Public License 3
+ #}
+<section class="paio-card" data-card="{{ card.id }}" aria-labelledby="paio-card-{{ card.id }}" aria-busy="true">
+    <header class="paio-card-head">
+        <i class="fas fa-fw {{ card.icon }}" aria-hidden="true"></i>
+        <h2 id="paio-card-{{ card.id }}">{{ card.title|paio_t }}</h2>
+        {% if card.link %}
+        <button type="button" class="paio-card-link" data-path="{{ card.link.path }}" data-tab="{{ card.link.tab }}" aria-describedby="paio-card-{{ card.id }}">{{ 'View All'|paio_t }}</button>
+        {% endif %}
+    </header>
+    <div class="paio-card-body" data-part="content"></div>
+    <template data-part="loading"><p class="paio-card-note" role="status"><i class="fas fa-spinner fa-spin" aria-hidden="true"></i> {{ 'Loading'|paio_t }}</p></template>
+    <template data-part="error"><p class="paio-card-note paio-card-error" role="alert"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i> {{ 'This card could not be loaded'|paio_t }} <button type="button" class="paio-card-link" data-retry>{{ 'Try again'|paio_t }}</button></p></template>
+</section>

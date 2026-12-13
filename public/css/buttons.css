@@ -1,0 +1,42 @@
+/*
+ * Primary buttons, on the main screen and inside tabs. Colours only: size and position stay.
+ * Screen only, so printed pages stay as OpenEMR makes them.
+ *
+ * @package OpenEMR\Modules\PahoLoginTheme
+ * @license GNU General Public License 3
+ */
+
+@media screen {
+    .btn-primary,
+    .btn-primary.disabled,
+    .btn-primary:disabled {
+        background-color: var(--paio-primary);
+        border-color: var(--paio-primary);
+        color: var(--paio-primary-text);
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus,
+    .btn-primary.focus {
+        background-color: var(--paio-primary-hover);
+        border-color: var(--paio-primary-hover);
+        color: var(--paio-primary-text);
+    }
+
+    /* The selectors repeat those of Bootstrap, which are more specific than a plain :active. */
+    .btn-primary:not(:disabled):not(.disabled):active,
+    .btn-primary:not(:disabled):not(.disabled).active,
+    .show > .btn-primary.dropdown-toggle {
+        background-color: var(--paio-primary-active);
+        border-color: var(--paio-primary-active);
+        color: var(--paio-primary-text);
+    }
+
+    .btn-primary:focus,
+    .btn-primary.focus,
+    .btn-primary:not(:disabled):not(.disabled):active:focus,
+    .btn-primary:not(:disabled):not(.disabled).active:focus,
+    .show > .btn-primary.dropdown-toggle:focus {
+        box-shadow: 0 0 0 0.2rem var(--paio-focus-ring);
+    }
+}

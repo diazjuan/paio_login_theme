@@ -1,0 +1,123 @@
+/*
+ * Counters at the top of the Clinical Dashboard: one colour each and the layout of the row. The frame is
+ * in dashboard.css. Also the rows of the list of results to review.
+ *
+ * @package OpenEMR\Modules\PahoLoginTheme
+ * @license GNU General Public License 3
+ */
+
+/* Aligned at the top, so icons and numbers of a row are level when the title of one takes two lines */
+.paio-counter {
+    align-items: flex-start;
+    background-color: var(--paio-counter-bg);
+    color: var(--paio-text);
+}
+
+.paio-counter-icon {
+    background-color: var(--paio-counter-circle);
+}
+
+.paio-counter-appointments-today {
+    --paio-counter-color: var(--paio-appointments);
+    --paio-counter-bg: var(--paio-appointments-bg);
+    --paio-counter-circle: var(--paio-appointments-circle);
+}
+
+.paio-counter-tasks-due {
+    --paio-counter-color: var(--paio-tasks);
+    --paio-counter-bg: var(--paio-tasks-bg);
+    --paio-counter-circle: var(--paio-tasks-circle);
+}
+
+.paio-counter-results-to-review {
+    --paio-counter-color: var(--paio-results);
+    --paio-counter-bg: var(--paio-results-bg);
+    --paio-counter-circle: var(--paio-results-circle);
+}
+
+.paio-counter-messages {
+    --paio-counter-color: var(--paio-messages);
+    --paio-counter-bg: var(--paio-messages-bg);
+    --paio-counter-circle: var(--paio-messages-circle);
+}
+
+button.paio-counter:hover {
+    border-color: var(--paio-counter-color);
+}
+
+.paio-counter-text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Four in a row, or two where four do not fit. Never three and one. */
+.paio-zone-counter {
+    align-items: stretch;
+    grid-template-columns: repeat(auto-fit, minmax(max(13rem, 20%), 1fr));
+}
+
+@media (max-width: 1000px) {
+    .paio-zone-counter {
+        grid-template-columns: repeat(auto-fit, minmax(40%, 1fr));
+    }
+}
+
+/* One below the other, low enough to leave room for the lists */
+@media (max-width: 768px) {
+    .paio-zone-counter {
+        gap: 0.625rem;
+        grid-template-columns: 1fr;
+    }
+
+    .paio-counter {
+        align-items: center;
+        min-height: 4.25rem;
+        padding: 0.5rem 1rem;
+    }
+
+    .paio-counter-icon {
+        flex-basis: 2.75rem;
+        font-size: 1.125rem;
+        height: 2.75rem;
+    }
+
+    .paio-counter-number {
+        font-size: 1.5rem;
+        line-height: 1.75rem;
+    }
+}
+
+/* A date is wider than the time of an appointment */
+.paio-result .paio-row-time {
+    flex-basis: 6rem;
+}
+
+.paio-results-more {
+    background-color: var(--paio-surface);
+    border: 1px solid var(--paio-primary);
+    border-radius: 0.5rem;
+    color: var(--paio-primary);
+    display: block;
+    margin: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0 1rem;
+}
+
+.paio-results-more:hover {
+    background-color: var(--paio-row-selected);
+}
+
+.paio-results-more:disabled {
+    border-color: var(--paio-line-strong);
+    color: var(--paio-text-muted);
+}
+
+.paio-results-new,
+.paio-results-error {
+    color: var(--paio-text);
+    font-weight: 700;
+}
+
+.paio-results-error {
+    color: var(--paio-alert);
+}

@@ -1,0 +1,181 @@
+/*
+ * Sidebar as icons on wide screens, and over the page below 1200 pixels. Loaded after sidebar.css.
+ *
+ * js/sidebar-small.js sets these classes on the html element:
+ *   paio-sidebar-collapsed  wide screen, the user chose icons: the column is narrow
+ *   paio-sidebar-icons      the sidebar shows icons only now
+ *   paio-sidebar-over       the open sidebar covers part of the page
+ * Without the script none is present: the sidebar keeps its full width, and the menu button of
+ * OpenEMR opens and closes it on small screens.
+ *
+ * @package OpenEMR\Modules\PahoLoginTheme
+ * @license GNU General Public License 3
+ */
+
+.paio-sidebar-toggle {
+    align-items: center;
+    background-color: transparent;
+    border: 0;
+    border-radius: 0.375rem;
+    color: var(--paio-nav-text);
+    display: flex;
+    flex: 0 0 auto;
+    font-size: 1.125rem;
+    height: 2.75rem;
+    justify-content: center;
+    margin-inline-end: -0.625rem;
+    width: 2.75rem;
+}
+
+.paio-sidebar-toggle[hidden] {
+    display: none;
+}
+
+.paio-sidebar-toggle:hover {
+    background-color: var(--paio-nav-hover-bg);
+}
+
+.paio-sidebar-toggle:focus {
+    outline: none;
+}
+
+.paio-sidebar-toggle:focus-visible {
+    outline: 2px solid var(--paio-nav-focus);
+    outline-offset: -2px;
+}
+
+/* Takes the clicks beside the open sidebar, which would otherwise go to the page in a frame. */
+.paio-sidebar-backdrop {
+    bottom: 0;
+    display: none;
+    inset-inline: 0;
+    position: absolute;
+    top: 0;
+    z-index: 4; /* Over the frames (3), under the sidebar (5). */
+}
+
+.paio-sidebar-over .paio-sidebar-backdrop {
+    display: block;
+}
+
+@media (min-width: 1200px) {
+    .paio-sidebar-collapsed #mainBox {
+        grid-template-columns: var(--paio-sidebar-icons-width) minmax(0, 1fr);
+    }
+
+    .paio-sidebar-icons #mainBox #mainMenu {
+        width: var(--paio-sidebar-icons-width);
+    }
+
+    .paio-sidebar-icons .paio-brand {
+        align-items: center;
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: 1rem 0.5rem 0.5rem;
+    }
+
+    /* Only the word OPS: the names of the organizations could not be read at this width. */
+    .paio-sidebar-icons .paio-brand-logo {
+        aspect-ratio: auto;
+        background-position: -0.5rem 0;
+        background-size: 4.125rem auto;
+        height: 0.875rem;
+        width: 3rem;
+    }
+
+    .paio-sidebar-icons .paio-sidebar-toggle {
+        margin: 0;
+    }
+
+    /* Out of sight, but still the name of the entry for screen readers. */
+    .paio-sidebar-icons .paio-nav-text {
+        clip-path: inset(50%);
+        height: 1px;
+        overflow: hidden;
+        position: absolute;
+        white-space: nowrap;
+        width: 1px;
+    }
+
+    .paio-sidebar-icons .paio-nav-arrow,
+    .paio-sidebar-icons .paio-nav-help,
+    .paio-sidebar-icons #mainMenu .paio-nav .menuEntries {
+        display: none;
+    }
+
+    .paio-sidebar-icons .paio-nav {
+        scrollbar-width: thin;
+    }
+
+    .paio-sidebar-icons #mainMenu .paio-nav .menuLabel {
+        gap: 0;
+        justify-content: center;
+        min-height: 2.75rem;
+        padding: 0.5rem 0;
+    }
+
+    /* Entries without an icon, for example after a grouping error, show the start of their name. */
+    .paio-sidebar-icons .menuLabel[data-paio-initials]::before {
+        content: attr(data-paio-initials);
+        content: attr(data-paio-initials) / ""; /* Not read aloud, where the browser supports it. */
+    }
+}
+
+@media (max-width: 1199.98px) {
+    .paio-sidebar-toggle {
+        display: none;
+    }
+
+    .paio-sidebar-backdrop {
+        background-color: var(--paio-backdrop);
+        top: var(--paio-topbar-height);
+    }
+
+    #mainBox #mainMenu {
+        max-width: calc(100vw - 3rem); /* Leaves a strip of the page to touch for closing. */
+    }
+
+    /* Bootstrap ignores a close request while its opening animation runs. */
+    #mainBox #mainMenu.collapsing {
+        transition: none;
+    }
+
+    #mainBox > nav > .navbar-toggler {
+        align-items: center;
+        display: flex;
+        flex: 0 0 auto;
+        height: 2.75rem;
+        justify-content: center;
+        padding: 0;
+        width: 2.75rem;
+    }
+
+    #mainBox > nav > .navbar-toggler:focus {
+        outline: none;
+    }
+
+    #mainBox > nav > .navbar-toggler:focus-visible {
+        outline: 2px solid var(--paio-primary);
+        outline-offset: 2px;
+    }
+}
+
+/* Fingers need a higher target than a mouse. */
+@media (max-width: 1199.98px), (pointer: coarse) {
+    #mainMenu .paio-nav .menuLabel,
+    #mainMenu .paio-nav .menuEntries .menuLabel {
+        min-height: 2.75rem;
+    }
+}
+
+/* Phone held sideways: the list alone would be too low to scroll, so the whole sidebar scrolls. */
+@media (max-height: 30rem) {
+    #mainBox #mainMenu {
+        overflow-y: auto;
+    }
+
+    .paio-nav {
+        flex: 0 0 auto;
+        overflow-y: visible;
+    }
+}

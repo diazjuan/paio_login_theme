@@ -1,0 +1,274 @@
+/*
+ * Clinical Dashboard: page, card frames and rows. It sets its own background and text colour, so it is
+ * readable with every OpenEMR theme.
+ *
+ * @package OpenEMR\Modules\PahoLoginTheme
+ * @license GNU General Public License 3
+ */
+
+body.paio-dashboard-page {
+    background-color: var(--paio-canvas);
+    color: var(--paio-text);
+    margin: 0;
+}
+
+/* OpenEMR keeps room at the left of every "main" element for a menu of its own. */
+#paio-dashboard {
+    margin: 0;
+    padding: 1.5rem;
+    width: auto;
+}
+
+/* Heading */
+.paio-dashboard-head {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.paio-dashboard-icon {
+    font-size: 1.75rem;
+}
+
+.paio-dashboard-head h1 {
+    color: inherit;
+    flex: 1 1 auto;
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.paio-dashboard-refresh {
+    background-color: var(--paio-surface);
+    border: 1px solid var(--paio-line-strong);
+    border-radius: 0.5rem;
+    color: var(--paio-primary);
+    min-height: 2.75rem;
+    padding: 0 1rem;
+}
+
+.paio-dashboard-refresh:hover {
+    border-color: var(--paio-primary);
+}
+
+.paio-dashboard-refresh:disabled {
+    color: var(--paio-text-muted);
+}
+
+#paio-dashboard button:focus {
+    outline: none;
+}
+
+#paio-dashboard button:focus-visible {
+    outline: 2px solid var(--paio-primary);
+    outline-offset: 2px;
+}
+
+/* Zones. The cards of a row share its width, also when some of them are missing. */
+.paio-zone {
+    align-items: start;
+    display: grid;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.paio-zone-counter {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+}
+
+.paio-zone-panel {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+}
+
+/* Card with a list */
+.paio-card,
+.paio-counter {
+    background-color: var(--paio-surface);
+    border: 1px solid var(--paio-line);
+    border-radius: 0.75rem;
+    box-shadow: 0 1px 3px var(--paio-shadow);
+    color: var(--paio-text);
+}
+
+.paio-card {
+    padding: 0.75rem;
+}
+
+.paio-card-head {
+    align-items: center;
+    border-bottom: 1px solid var(--paio-line);
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.25rem 0.5rem 0.75rem;
+}
+
+.paio-card-head > i {
+    font-size: 1.375rem;
+}
+
+.paio-card-head h2 {
+    color: inherit;
+    flex: 1 1 auto;
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.paio-card-link {
+    background-color: transparent;
+    border: 0;
+    border-radius: 0.25rem;
+    color: var(--paio-primary);
+    padding: 0.25rem 0.5rem;
+}
+
+.paio-card-link:hover {
+    text-decoration: underline;
+}
+
+.paio-card-date,
+.paio-card-more,
+.paio-card-note,
+.paio-row-details {
+    color: var(--paio-text-muted);
+}
+
+.paio-card-date,
+.paio-card-more {
+    font-size: 0.875rem;
+    margin: 0;
+    padding: 0.5rem;
+}
+
+.paio-card-note {
+    margin: 0;
+    padding: 1.5rem 0.5rem;
+    text-align: center;
+}
+
+.paio-card-error > i {
+    color: var(--paio-alert);
+}
+
+/* Rows */
+.paio-rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.paio-rows > li + li {
+    border-top: 1px solid var(--paio-line);
+}
+
+.paio-row {
+    align-items: center;
+    background-color: transparent;
+    border: 0;
+    border-radius: 0.5rem;
+    color: inherit;
+    display: flex;
+    gap: 0.75rem;
+    min-height: 3.5rem;
+    padding: 0.5rem;
+    text-align: start;
+    width: 100%;
+}
+
+.paio-row:hover,
+.paio-row:focus-visible,
+.paio-row.paio-opening {
+    background-color: var(--paio-row-selected);
+}
+
+.paio-opening {
+    cursor: progress;
+}
+
+.paio-row-mark {
+    align-self: stretch;
+    background-color: var(--paio-line-strong);
+    border-radius: 0.25rem;
+    flex: 0 0 0.3125rem;
+}
+
+.paio-row-time {
+    flex: 0 0 5rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.paio-row-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.paio-row-name,
+.paio-row-details {
+    display: block;
+}
+
+.paio-row-name {
+    font-weight: 700;
+}
+
+.paio-row-details {
+    font-size: 0.875rem;
+}
+
+.paio-row-arrow {
+    color: var(--paio-text-muted);
+    flex: 0 0 auto;
+}
+
+[dir="rtl"] .paio-row-arrow {
+    transform: scaleX(-1);
+}
+
+/* Counter. A counter sets --paio-counter-color for its icon and its line. */
+.paio-counter {
+    align-items: center;
+    border-bottom: 3px solid var(--paio-counter-color);
+    display: flex;
+    gap: 1rem;
+    min-height: 6.5rem;
+    padding: 1rem;
+    text-align: start;
+    width: 100%;
+}
+
+.paio-counter-icon {
+    align-items: center;
+    background-color: var(--paio-row-selected);
+    border-radius: 50%;
+    color: var(--paio-counter-color);
+    display: flex;
+    flex: 0 0 3.75rem;
+    font-size: 1.5rem;
+    height: 3.75rem;
+    justify-content: center;
+}
+
+.paio-counter-number,
+.paio-counter-title {
+    display: block;
+}
+
+.paio-counter-number {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 2.25rem;
+}
+
+@media (max-width: 575.98px) {
+    #paio-dashboard {
+        padding: 1rem 0.75rem;
+    }
+
+    .paio-row-time {
+        flex-basis: 4.25rem;
+    }
+}

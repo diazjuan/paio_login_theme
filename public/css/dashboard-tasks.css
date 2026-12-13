@@ -1,0 +1,133 @@
+/*
+ * Tasks card of the Clinical Dashboard. The state of a row is in data-state: open, confirm, saving,
+ * done, closed, failed or unknown.
+ *
+ * @package OpenEMR\Modules\PahoLoginTheme
+ * @license GNU General Public License 3
+ */
+
+.paio-task-results > i:first-child {
+    color: var(--paio-primary);
+    font-size: 1.25rem;
+}
+
+.paio-task-results .paio-row-text {
+    font-weight: 700;
+}
+
+.paio-task-group {
+    color: var(--paio-text-muted);
+    font-size: 0.875rem;
+    font-weight: 700;
+    margin: 0;
+    padding: 0.75rem 0.5rem 0.25rem;
+}
+
+.paio-task {
+    border-radius: 0.5rem;
+}
+
+.paio-task:focus {
+    outline: none;
+}
+
+.paio-task:hover,
+.paio-task[data-state="confirm"],
+.paio-task[data-state="saving"] {
+    background-color: var(--paio-row-selected);
+}
+
+.paio-task-line {
+    align-items: flex-start;
+    cursor: pointer;
+    display: flex;
+    gap: 0.75rem;
+    margin: 0;
+    min-height: 3.5rem;
+    padding: 0.5rem;
+}
+
+.paio-task-box {
+    accent-color: var(--paio-primary);
+    flex: 0 0 1.25rem;
+    height: 1.25rem;
+    margin: 0.125rem 0 0;
+}
+
+.paio-task-box:focus-visible {
+    outline: 2px solid var(--paio-primary);
+    outline-offset: 2px;
+}
+
+.paio-task-overdue,
+.paio-task-error {
+    color: var(--paio-alert);
+}
+
+/* Done, by this click or before it */
+.paio-task[data-state="done"] .paio-task-line,
+.paio-task[data-state="closed"] .paio-task-line {
+    cursor: default;
+}
+
+.paio-task[data-state="done"] .paio-row-text span,
+.paio-task[data-state="closed"] .paio-row-text span {
+    color: var(--paio-text-muted);
+    text-decoration: line-through;
+}
+
+/* Part of the row for its state */
+.paio-task-note {
+    align-items: center;
+    display: none;
+    flex-wrap: wrap;
+    font-size: 0.875rem;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0 0.5rem 0.5rem 2.5rem;
+}
+
+[dir="rtl"] .paio-task-note {
+    padding-left: 0.5rem;
+    padding-right: 2.5rem;
+}
+
+.paio-task[data-state="confirm"] > [data-when="confirm"],
+.paio-task[data-state="saving"] > [data-when="saving"],
+.paio-task[data-state="done"] > [data-when="done"],
+.paio-task[data-state="closed"] > [data-when="closed"],
+.paio-task[data-state="failed"] > [data-when="failed"],
+.paio-task[data-state="unknown"] > [data-when="unknown"] {
+    display: flex;
+}
+
+.paio-task-note[data-when="confirm"] > span {
+    flex: 1 0 100%;
+}
+
+/* A date is not split over two lines. */
+.paio-task .paio-row-details > span {
+    white-space: nowrap;
+}
+
+.paio-task-confirm,
+.paio-task-cancel {
+    border: 1px solid var(--paio-primary);
+    border-radius: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0 1rem;
+}
+
+.paio-task-confirm {
+    background-color: var(--paio-primary);
+    color: var(--paio-primary-text);
+}
+
+.paio-task-confirm:hover {
+    background-color: var(--paio-primary-hover);
+}
+
+.paio-task-cancel {
+    background-color: var(--paio-surface);
+    color: var(--paio-primary);
+}

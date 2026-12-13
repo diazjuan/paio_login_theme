@@ -1,0 +1,39 @@
+{#
+ # Content of the list of results to review. Values: see ResultsCard::values(). The date of birth tells
+ # patients with the same name apart. js/dashboard-results.js sends the position of the button, adds the
+ # rows of the answer to the list and replaces the end of the list, "paio-results-end".
+ #
+ # @package OpenEMR\Modules\PahoLoginTheme
+ # @license GNU General Public License 3
+ #}
+{% if last is null %}
+<p class="paio-card-note">{{ 'No results to review'|paio_t }}</p>
+{% else %}
+<ul class="paio-rows">
+    {% for row in rows %}
+    <li>
+        {% set tag = row.link ? 'button' : 'div' %}
+        <{{ tag }}{% if row.link %} type="button" data-path="{{ row.link.path }}" data-tab="{{ row.link.tab }}" title="{{ 'Open the review of results'|paio_t }}"{% endif %} class="paio-row paio-result">
+            <span class="paio-row-time">{{ row.date ?: 'No date'|paio_t }}</span>
+            <span class="paio-row-text">
+                <span class="paio-row-name">{{ row.link ? row.name : 'The patient record does not exist'|paio_t }}</span>
+                <span class="paio-row-details">{{ [row.procedure, row.birth ? 'Date of birth'|paio_t ~ ' ' ~ row.birth : '']|filter(part => part != '')|join(' • ') }}</span>
+            </span>
+            {% if row.link %}
+            <i class="fas fa-chevron-right paio-row-arrow" aria-hidden="true"></i>
+            {% endif %}
+        </{{ tag }}>
+    </li>
+    {% endfor %}
+</ul>
+<div class="paio-results-end">
+    <p class="paio-card-more" role="status">{{ 'Showing %shown% of %total%'|paio_t|replace({'%shown%': last.shown, '%total%': total}) }}</p>
+    {% if arrived > 0 %}
+    <p class="paio-card-more paio-results-new" role="status"><i class="fas fa-circle-info" aria-hidden="true"></i> {{ 'New results have arrived. Refresh to see them.'|paio_t }}</p>
+    {% endif %}
+    {% if below > 0 %}
+    <button type="button" class="paio-results-more" data-after_date="{{ last.date }}" data-after_id="{{ last.id }}" data-since="{{ last.since }}" data-shown="{{ last.shown }}">{{ 'Show more'|paio_t }}</button>
+    <p class="paio-card-more paio-results-error" role="alert" hidden>{{ 'The next results could not be loaded. Try again.'|paio_t }}</p>
+    {% endif %}
+</div>
+{% endif %}

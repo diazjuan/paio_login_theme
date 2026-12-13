@@ -1,0 +1,36 @@
+{#
+ # Page of the dashboard. Twig escapes every value here and in the other templates of this folder.
+ # "header" is HTML made by OpenEMR. js/dashboard.js fills the frames.
+ #
+ # @package OpenEMR\Modules\PahoLoginTheme
+ # @license GNU General Public License 3
+ #}
+<!DOCTYPE html>
+<html dir="{{ direction }}">
+<head>
+    <title>{{ title|paio_t }}</title>
+    {{ header|raw }}
+    {% for style in styles %}
+    <link rel="stylesheet" href="{{ style }}">
+    {% endfor %}
+    {% for script in scripts %}
+    <script src="{{ script }}" defer></script>
+    {% endfor %}
+</head>
+<body class="paio-dashboard-page">
+    <main id="paio-dashboard" data-endpoint="{{ endpoint }}" data-token="{{ token }}">
+        <header class="paio-dashboard-head">
+            <i class="fas fa-table-cells-large paio-dashboard-icon" aria-hidden="true"></i>
+            <h1>{{ title|paio_t }}</h1>
+            <button type="button" class="paio-dashboard-refresh"><i class="fas fa-rotate" aria-hidden="true"></i> {{ 'Refresh'|paio_t }}</button>
+        </header>
+        {% for zone in zones %}
+        <div class="paio-zone paio-zone-{{ zone.name }}">
+            {% for card in zone.cards %}
+            {{ include(zone.frame, {card: card}, with_context = false) }}
+            {% endfor %}
+        </div>
+        {% endfor %}
+    </main>
+</body>
+</html>

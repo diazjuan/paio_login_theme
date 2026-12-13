@@ -1,0 +1,45 @@
+{#
+ # Sidebar with the OpenEMR menu. Replaces the core template of the same name while the theme is
+ # active; see src/Theme/ShellTemplates.php.
+ #
+ # Knockout fills it with the same menu entries and the same click function as the core template.
+ # - The ids menu-action, menu-header and menu-template and the menuLabel, menuEntries and
+ #   menuSection classes are names that OpenEMR uses.
+ # - menuEntries is a div: menuActionClick() removes the closest ul.menuEntries for half a second to
+ #   close the standard drop-down, and the sidebar must stay open.
+ # - menuActionClick() takes the title of a dialog from the text of the button, so the button holds
+ #   the label and no other text or space.
+ # - details and summary open and close without a script.
+ # - js/sidebar-small.js shows the paio-sidebar-toggle button; without that script it would do nothing.
+ # - An entry with an "icon" (solid Font Awesome class, such as fa-users) shows it. fa-caret-right is
+ #   the submenu arrow of the standard menu and is hidden by the stylesheet.
+ #
+ # @package OpenEMR\Modules\PahoLoginTheme
+ # @license GNU General Public License 3
+ #}
+<script type="text/html" id="menu-action">
+    <button type="button" class="menuLabel" data-bind="click: menuActionClick, enable: enabled, css: {menuDisabled: !enabled()}"><!-- ko if: icon --><i class="fas fa-fw paio-nav-icon" data-bind="css: icon" aria-hidden="true"></i><!-- /ko --><span class="paio-nav-text" data-bind="text: label"></span></button>
+    <!-- ko if: helperText --><small class="paio-nav-help" data-bind="text: helperText"></small><!-- /ko -->
+</script>
+<script type="text/html" id="menu-header">
+    <details class="menuSection">
+        <summary class="menuLabel"><!-- ko if: icon --><i class="fas fa-fw paio-nav-icon" data-bind="css: icon" aria-hidden="true"></i><!-- /ko --><span class="paio-nav-text" data-bind="text: label"></span><i class="fas fa-chevron-down paio-nav-arrow" aria-hidden="true"></i></summary>
+        <div class="menuEntries">
+            <ul data-bind="foreach: children">
+                <li data-bind="template: {name: header ? 'menu-header' : 'menu-action', data: $data}"></li>
+            </ul>
+        </div>
+    </details>
+</script>
+<script type="text/html" id="menu-template">
+    <div class="paio-brand">
+        <span class="paio-brand-logo" role="img" aria-label="OPS"></span>
+        <button type="button" class="paio-sidebar-toggle" data-collapse="{{ 'Collapse menu'|paio_xla }}" data-expand="{{ 'Expand menu'|paio_xla }}" hidden><i class="fas fa-bars" aria-hidden="true"></i></button>
+    </div>
+    <div class="paio-nav">
+        <ul class="paio-nav-list" aria-label="{{ 'Main menu'|paio_xla }}" data-bind="foreach: menu">
+            <li data-bind="template: {name: header ? 'menu-header' : 'menu-action', data: $data}"></li>
+        </ul>
+    </div>
+    {{ include('paio/quick_actions.html.twig') }}
+</script>

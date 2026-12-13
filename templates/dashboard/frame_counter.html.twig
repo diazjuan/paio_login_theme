@@ -1,0 +1,17 @@
+{#
+ # Frame of a counter: one number with its title. The whole counter opens its screen. Works like
+ # frame_panel.html.twig. After an error it shows a dash, never a zero.
+ #
+ # @package OpenEMR\Modules\PahoLoginTheme
+ # @license GNU General Public License 3
+ #}
+{% set tag = card.link ? 'button' : 'div' %}
+<{{ tag }}{% if card.link %} type="button" data-path="{{ card.link.path }}" data-tab="{{ card.link.tab }}"{% endif %} class="paio-counter paio-counter-{{ card.id }}" data-card="{{ card.id }}" aria-busy="true">
+    <span class="paio-counter-icon"><i class="fas fa-fw {{ card.icon }}" aria-hidden="true"></i></span>
+    <span class="paio-counter-text">
+        <span class="paio-counter-number" data-part="content"></span>
+        <span class="paio-counter-title">{{ card.title|paio_t }}</span>
+    </span>
+    <template data-part="loading"><i class="fas fa-spinner fa-spin" role="img" aria-label="{{ 'Loading'|paio_t }}"></i></template>
+    <template data-part="error"><span title="{{ 'This card could not be loaded'|paio_t }}">-</span></template>
+</{{ tag }}>

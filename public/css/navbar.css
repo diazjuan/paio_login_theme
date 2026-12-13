@@ -1,0 +1,50 @@
+/*
+ * Colours of the standard OpenEMR navigation bar, main screen only. They also serve when another
+ * area of the theme falls back to the standard menu.
+ *
+ * @package OpenEMR\Modules\PahoLoginTheme
+ * @license GNU General Public License 3
+ */
+
+/* !important: the bar has the Bootstrap class bg-light, which uses it too. */
+#mainBox > nav.navbar {
+    background-color: var(--paio-nav-bg) !important;
+}
+
+/* First level entries and the user button. Entries in open lists keep dark text on white. */
+#mainMenu > .appMenu > div > .menuLabel,
+#mainMenu > .appMenu > div > .menuSection > .menuLabel,
+#username {
+    color: var(--paio-nav-text);
+}
+
+#mainMenu > .appMenu > div > .menuSection:hover {
+    background-color: transparent;
+}
+
+#mainMenu > .appMenu > div > .menuLabel:hover,
+#mainMenu > .appMenu > div > .menuSection:hover > .menuLabel,
+#mainBox > nav .menuEntries .menuLabel:hover,
+#username:hover {
+    background-color: var(--paio-nav-active-bg);
+    color: var(--paio-nav-text);
+}
+
+/* Entries that need a patient. OpenEMR sets its own colour with !important. */
+#mainMenu > .appMenu > div > .menuDisabled {
+    color: var(--paio-nav-text-muted) !important;
+}
+
+#username .text-muted {
+    color: var(--paio-nav-text) !important;
+}
+
+/* The logo and the menu button are dark images. */
+#mainBox > nav .navbar-brand img,
+#mainBox > nav .navbar-toggler-icon {
+    filter: brightness(0) invert(1);
+}
+
+#mainBox > nav .navbar-toggler {
+    border-color: var(--paio-nav-line);
+}
