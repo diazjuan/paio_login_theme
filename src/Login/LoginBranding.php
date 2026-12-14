@@ -1,7 +1,7 @@
 <?php
 
 /**
- * OPS branding of the login page, with the logo and colors of the institution. Works with the theme on or off.
+ * Login page with the logo and colors of the institution or, without a logo, the one of the OPS. Works with the theme on or off.
  *
  * @package OpenEMR\Modules\PahoLoginTheme
  * @license GNU General Public License 3
@@ -14,6 +14,7 @@ use OpenEMR\Events\Core\TwigEnvironmentEvent;
 use OpenEMR\Modules\PahoLoginTheme\Core\Guard;
 use OpenEMR\Modules\PahoLoginTheme\Core\ModuleInfo;
 use OpenEMR\Modules\PahoLoginTheme\Institution\Institution;
+use OpenEMR\Modules\PahoLoginTheme\Theme\ScreenAssets;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 
 final class LoginBranding
@@ -49,7 +50,7 @@ final class LoginBranding
     }
 
     /**
-     * Switch the login page to the module template and lock the OPS logo. Other template variables
+     * Switch the login page to the module template and give it the logos. Other template variables
      * are kept because setTwigVariables() merges.
      */
     private function brandLoginPage(TemplatePageEvent $event): void
@@ -57,11 +58,10 @@ final class LoginBranding
         if ($event->getPageName() !== self::LOGIN_PAGE_NAME || !$this->templateAvailable) {
             return;
         }
-        $public = ModuleInfo::webPath() . '/public/';
         $event->setTwigVariables([
-            'pahoLoginCssUrl' => $public . 'css/login.css',
-            // Lock the OPS logo regardless of per-site logo-manager settings.
-            'primaryLogo' => $public . 'img/ops-logo.png',
+            'pahoLoginCssUrl' => ScreenAssets::url('css/login.css'),
+            // Without a logo of the institution: the OPS logo, whatever the logo settings of OpenEMR say.
+            'primaryLogo' => ScreenAssets::url('img/ops-logo.png'),
             'displayPrimaryLogo' => true,
             'paioInstitutionLogo' => Institution::logo(),
             'paioColorsUrl' => Institution::colorsUrl(),

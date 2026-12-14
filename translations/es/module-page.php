@@ -9,8 +9,8 @@
 
 return [
     'PAHO OPS Login Theme' => 'Tema de inicio de sesión de la OPS',
-    'This module gives the login screen the OPS logo, which is fixed, and the logo and colors of the institution. It also gives OpenEMR the PAIO theme: menu on the left, top bar, colors and quick actions.'
-        => 'Este módulo da a la pantalla de inicio de sesión el logotipo de la OPS, que es fijo, y el logotipo y los colores de la institución. También da a OpenEMR el tema PAIO: menú a la izquierda, barra superior, colores y acciones rápidas.',
+    'This module gives the login screen the logo and colors of the institution, or the OPS logo when none is set. It also gives OpenEMR the PAIO theme: menu on the left, top bar, colors and quick actions.'
+        => 'Este módulo da a la pantalla de inicio de sesión el logotipo y los colores de la institución, o el logotipo de la OPS si no se ha definido ninguno. También da a OpenEMR el tema PAIO: menú a la izquierda, barra superior, colores y acciones rápidas.',
     'The theme is on after the module is installed or updated. It works on OpenEMR 8.3.0. On any other version only the login screen changes.'
         => 'El tema queda activado al instalar o actualizar el módulo. Funciona en OpenEMR 8.3.0. En cualquier otra versión solo cambia la pantalla de inicio de sesión.',
     'To switch it off or on, go to Administration > Config > PAIO Theme, save, and log in again.'
@@ -22,7 +22,7 @@ return [
         => 'Vaya a Administración > Config > Tema PAIO, elija el archivo del logotipo y guarde el logotipo.',
     'In the same section choose the menu color and the button color, and save Config.'
         => 'En la misma sección elija el color del menú y el de los botones, y guarde la configuración.',
-    'Log in again. The logo is at the top of the menu and on the login screen, below the OPS logo.'
-        => 'Inicie sesión de nuevo. El logotipo está en la parte superior del menú y en la pantalla de inicio de sesión, debajo del logotipo de la OPS.',
+    'Log in again. The logo is at the top of the menu and on the login screen, in place of the OPS logo.'
+        => 'Inicie sesión de nuevo. El logotipo está en la parte superior del menú y en la pantalla de inicio de sesión, en lugar del logotipo de la OPS.',
     'Preview login screen' => 'Vista previa de la pantalla de inicio de sesión',
 ];

@@ -54,7 +54,7 @@ final class LogoRow
             . '" data-too-large="' . $a('The file is larger than 300 KB.')
             . '" data-failed="' . $a('The logo could not be changed.') . '">'
             . '<div class="col-sm-6"><label for="paio-logo-file">' . $t('Institution logo') . '</label>'
-            . '<div class="text-muted small">' . $t('Shown at the top of the menu and on the login screen, below the OPS logo. SVG, PNG, JPG or WebP, up to 300 KB. Without it the menu shows the OPS logo. It is saved at once, without the Save button.') . '</div></div>'
+            . '<div class="text-muted small">' . $t('Shown at the top of the menu and on the login screen, in place of the OPS logo. SVG, PNG, JPG or WebP, up to 300 KB. Without it both show the OPS logo. It is saved at once, without the Save button.') . '</div></div>'
             . '<div class="col-sm-6">'
             . '<img id="paio-logo-image" class="bg-white border rounded p-2 mb-2" style="height: 6rem; width: 16rem; max-width: 100%; object-fit: contain" alt="' . $a('Institution logo') . '"' . $source . $hidden . '>'
             . '<input type="file" id="paio-logo-file" class="form-control-file mb-2" accept=".svg,.png,.jpg,.jpeg,.webp">'

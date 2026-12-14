@@ -1,7 +1,7 @@
 # PAHO OPS Login Theme
 
 OpenEMR custom module that brands the login screen (`interface/login/login.php`)
-with the **OPS logo**, next to the logo and colors of the institution that uses it. It does **not** modify any OpenEMR core
+with the **logo and colors of the institution** that uses it, or the **OPS logo** when none is set. It does **not** modify any OpenEMR core
 file: it uses core events, so it is update-safe and distributable to any OpenEMR 8.0 install.
 
 On OpenEMR 8.3.0 it also gives OpenEMR the PAIO theme: the menu as a sidebar in groups, a top bar
@@ -24,7 +24,7 @@ Errors are written to the PHP error log with the prefix `[PAIO Theme]`.
 
 ## What is locked vs. customizable
 
-- **Locked (ships with the module):** the OPS logo on the login screen.
+- **Ships with the module:** the OPS logo, shown while the institution has no logo of its own.
 - **Per institution (no code):** the logo at the top of the menu and on the login screen, the menu
   color and the button color. Each OpenEMR instance has its own.
 
@@ -42,7 +42,7 @@ Errors are written to the PHP error log with the prefix `[PAIO Theme]`.
 
 | Setting | Effect |
 |---|---|
-| Institution logo | Replaces the OPS logo at the top of the menu, on white, and shows on the login screen below the OPS logo. SVG, PNG, JPG or WebP, up to 300 KB. Saved at once, without the Save button |
+| Institution logo | Replaces the OPS logo at the top of the menu and on the login screen, on white. SVG, PNG, JPG or WebP, up to 300 KB. Saved at once, without the Save button |
 | Menu color | Background of the menu and of the top of the login screen. Default `#0D204A` |
 | Button and highlight color | Buttons, links and the active menu entry. Default `#1F5FD0` |
 
@@ -59,7 +59,7 @@ Errors are written to the PHP error log with the prefix `[PAIO Theme]`.
 1. Copy the logo to `sites/<site>/images/logos/core/login/secondary/` on the server, with the file
    name `logo`, for example `logo.png`. Keep one image in that folder.
 2. **Administration > Config > Login Page** > tick **Show Secondary Logo on Login**.
-3. It appears under the OPS logo, inside the band. It is not the institution logo above.
+3. It appears under the OPS logo, inside the band. With an institution logo, see above, the band and this logo are not shown.
 
 ## Main menu logo
 

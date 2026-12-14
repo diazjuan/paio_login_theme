@@ -1,8 +1,8 @@
 {#
 PAHO OPS login theme.
 
-Reproduces the OPS login card: a blue band with the (locked) white OPS logo on
-top, the logo of the institution below the band, the tagline, then the standard login
+The logo of the institution below a line in its color or, without one, a blue
+band with the white OPS logo and an optional per-site logo. Then the tagline, then the standard login
 form. The form fields are pulled from the core login partials so OpenEMR updates
 to the login logic still apply here.
 
@@ -28,6 +28,12 @@ paioInstitutionLogo and paioColorsUrl come from src/Login/LoginBranding.php.
           class="paho-login-card shadow-lg"
           action="../main/main_screen.php?auth=login&site={{ siteID|attr_url }}">
 
+        {% if paioInstitutionLogo %}
+        <div class="paho-login-line"></div>
+        <div class="paho-login-institution">
+            <img src="{{ paioInstitutionLogo|attr }}" class="paho-institution-logo" alt="">
+        </div>
+        {% else %}
         <div class="paho-login-band text-center">
             {% if displayPrimaryLogo %}
                 <img src="{{ primaryLogo|attr }}" class="paho-ops-logo img-fluid" alt="{{ 'OPS'|attr }}">
@@ -36,11 +42,6 @@ paioInstitutionLogo and paioColorsUrl come from src/Login/LoginBranding.php.
                 <img src="{{ secondaryLogo|attr }}" class="paho-site-logo img-fluid" alt="">
             {% endif %}
         </div>
-
-        {% if paioInstitutionLogo %}
-            <div class="paho-login-institution">
-                <img src="{{ paioInstitutionLogo|attr }}" class="paho-institution-logo" alt="">
-            </div>
         {% endif %}
 
         {% if displayTagline %}

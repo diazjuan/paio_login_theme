@@ -16,8 +16,8 @@ return [
     'Shows the Clinical Dashboard as the first tab after login and in the menu. It needs the PAIO theme. When off, OpenEMR opens its own tabs. Log in again to see the change.'
         => 'Muestra el panel clínico como primera pestaña después de iniciar sesión y en el menú. Necesita el tema PAIO. Si se desactiva, OpenEMR abre sus propias pestañas. Inicie sesión de nuevo para ver el cambio.',
     'Institution logo' => 'Logotipo de la institución',
-    'Shown at the top of the menu and on the login screen, below the OPS logo. SVG, PNG, JPG or WebP, up to 300 KB. Without it the menu shows the OPS logo. It is saved at once, without the Save button.'
-        => 'Se muestra en la parte superior del menú y en la pantalla de inicio de sesión, debajo del logotipo de la OPS. SVG, PNG, JPG o WebP, hasta 300 KB. Sin él, el menú muestra el logotipo de la OPS. Se guarda de inmediato, sin el botón Guardar.',
+    'Shown at the top of the menu and on the login screen, in place of the OPS logo. SVG, PNG, JPG or WebP, up to 300 KB. Without it both show the OPS logo. It is saved at once, without the Save button.'
+        => 'Se muestra en la parte superior del menú y en la pantalla de inicio de sesión, en lugar del logotipo de la OPS. SVG, PNG, JPG o WebP, hasta 300 KB. Sin él, en ambos se muestra el logotipo de la OPS. Se guarda de inmediato, sin el botón Guardar.',
     'Save logo' => 'Guardar logotipo',
     'Remove logo' => 'Quitar logotipo',
     'Choose a file first.' => 'Elija primero un archivo.',

@@ -46,7 +46,7 @@ $loginUrl = $GLOBALS['webroot'] . '/interface/login/login.php?site=' . urlencode
     <h2><?php echo $t('PAHO OPS Login Theme'); ?></h2>
 
     <div class="alert alert-info">
-        <?php echo $t('This module gives the login screen the OPS logo, which is fixed, and the logo and colors of the institution. It also gives OpenEMR the PAIO theme: menu on the left, top bar, colors and quick actions.'); ?>
+        <?php echo $t('This module gives the login screen the logo and colors of the institution, or the OPS logo when none is set. It also gives OpenEMR the PAIO theme: menu on the left, top bar, colors and quick actions.'); ?>
     </div>
 
     <h4><?php echo $t('PAIO Theme'); ?></h4>
@@ -60,7 +60,7 @@ $loginUrl = $GLOBALS['webroot'] . '/interface/login/login.php?site=' . urlencode
     <ol>
         <li><?php echo $t('Go to Administration > Config > PAIO Theme, choose the logo file and save the logo.'); ?></li>
         <li><?php echo $t('In the same section choose the menu color and the button color, and save Config.'); ?></li>
-        <li><?php echo $t('Log in again. The logo is at the top of the menu and on the login screen, below the OPS logo.'); ?></li>
+        <li><?php echo $t('Log in again. The logo is at the top of the menu and on the login screen, in place of the OPS logo.'); ?></li>
     </ol>
 
     <p>
