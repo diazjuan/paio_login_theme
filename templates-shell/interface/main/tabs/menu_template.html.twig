@@ -32,8 +32,13 @@
     </details>
 </script>
 <script type="text/html" id="menu-template">
-    <div class="paio-brand">
+    {% set logo = paio_institution_logo|default(null) %}
+    <div class="paio-brand{{ logo ? ' paio-brand-institution' }}">
+        {% if logo %}
+        <img class="paio-institution-logo" src="{{ logo|escape }}" alt="{{ 'Institution logo'|paio_xla }}">
+        {% else %}
         <span class="paio-brand-logo" role="img" aria-label="OPS"></span>
+        {% endif %}
         <button type="button" class="paio-sidebar-toggle" data-collapse="{{ 'Collapse menu'|paio_xla }}" data-expand="{{ 'Expand menu'|paio_xla }}" hidden><i class="fas fa-bars" aria-hidden="true"></i></button>
     </div>
     <div class="paio-nav">

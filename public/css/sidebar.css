@@ -111,6 +111,26 @@ html:root,
     width: 11.25rem;
 }
 
+/* The logo of the institution in its own colors, on white. */
+.paio-brand-institution {
+    align-items: center;
+    background-color: var(--paio-surface);
+    border-block-end: 1px solid var(--paio-line);
+    border-inline-end: 1px solid var(--paio-line);
+    gap: 0.5rem;
+    margin-block-end: 0.5rem;
+    padding: 0.75rem 1rem;
+}
+
+/* Any proportions: the image is made as large as fits. */
+.paio-institution-logo {
+    flex: 1 1 auto;
+    height: 4.5rem;
+    min-width: 0;
+    object-fit: contain;
+    object-position: 0 50%;
+}
+
 .paio-nav {
     flex: 1 1 0;
     min-height: 0;

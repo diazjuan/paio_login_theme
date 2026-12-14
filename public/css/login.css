@@ -49,6 +49,20 @@
     margin: 0.75rem auto 0;
 }
 
+/* Logo of the institution, below the band so its own colors can be seen. */
+.paho-login-institution {
+    padding: 1.25rem 1.5rem 0.5rem;
+}
+
+.paho-institution-logo {
+    display: block;
+    height: 5rem;
+    margin: 0 auto;
+    max-width: 260px;
+    object-fit: contain;
+    width: 100%;
+}
+
 .paho-login-tagline {
     color: var(--paho-tagline-gray);
     padding: 0.85rem 1rem;

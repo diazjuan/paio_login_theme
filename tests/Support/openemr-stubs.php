@@ -149,9 +149,20 @@ namespace OpenEMR\Services\Globals {
     class GlobalSetting
     {
         public const DATA_TYPE_BOOL = 'bool';
+        public const DATA_TYPE_COLOR_CODE = 'color_code';
+        public const DATA_TYPE_HTML_DISPLAY_SECTION = 'html_display_section';
+        public const DATA_TYPE_OPTION_RENDER_CALLBACK = 'render_callback';
+
+        /** @var array<string, mixed> */
+        public array $options = [];
 
         public function __construct(public $label, public $dataType, public $default, public $description)
         {
+        }
+
+        public function addFieldOption($key, $option)
+        {
+            $this->options[$key] = $option;
         }
     }
 }

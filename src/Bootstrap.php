@@ -15,6 +15,7 @@ namespace OpenEMR\Modules\PahoLoginTheme;
 use OpenEMR\Modules\PahoLoginTheme\Area\BaseLook;
 use OpenEMR\Modules\PahoLoginTheme\Area\DashboardTab;
 use OpenEMR\Modules\PahoLoginTheme\Area\InnerScreens;
+use OpenEMR\Modules\PahoLoginTheme\Area\InstitutionColors;
 use OpenEMR\Modules\PahoLoginTheme\Area\MenuGroups;
 use OpenEMR\Modules\PahoLoginTheme\Area\QuickActions;
 use OpenEMR\Modules\PahoLoginTheme\Area\ResultFields;
@@ -39,6 +40,7 @@ class Bootstrap
      */
     private const AREAS = [
         BaseLook::class,
+        InstitutionColors::class,
         InnerScreens::class,
         ResultFields::class,
     ];

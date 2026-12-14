@@ -111,6 +111,19 @@ $GLOBALS['paio_dashboard_enabled'] = '0';
 check($menuListeners(connect(null)) === $menuListeners($on), 'the dashboard can be off with the theme on');
 unset($GLOBALS['paio_dashboard_enabled']);
 
+$names = array_keys($service->sections['Tema PAIO']);
+check($names === ['paio_theme_enabled', 'paio_dashboard_enabled', 'paio_institution_logo_row', 'paio_menu_color', 'paio_accent_color'], 'logo and colors are in the Config section');
+$withColors = static fn(array $styles): array => array_values(array_filter($styles, static fn(string $s): bool => str_contains($s, '/public/colors.php?')));
+check($withColors($mainStyles) === [], 'no color file with the shipped colors');
+$GLOBALS['paio_menu_color'] = '#0F517A';
+$GLOBALS['paio_accent_color'] = '#00A7E1';
+foreach ([$main, $inner] as $script) {
+    $found = $withColors(stylesOf(connect(null), $script));
+    check(count($found) === 1 && str_ends_with($found[0], '&colors=0F517A-00A7E1'), 'colors of the institution on ' . basename($script));
+}
+check(stylesOf(connect(null), '/openemr/portal/home.php') === ['/other.css'], 'the patient portal gets no colors');
+unset($GLOBALS['paio_menu_color'], $GLOBALS['paio_accent_color']);
+
 $log = captureLog(static function () use ($badLoader): void {
     check(loginTemplate(connect(null), $badLoader) === 'core.html.twig', 'without the template folder the core login stays');
 });

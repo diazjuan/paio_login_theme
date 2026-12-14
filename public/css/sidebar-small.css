@@ -35,6 +35,15 @@
     background-color: var(--paio-nav-hover-bg);
 }
 
+/* On the white box of the logo of the institution. */
+.paio-brand-institution .paio-sidebar-toggle {
+    color: var(--paio-text);
+}
+
+.paio-brand-institution .paio-sidebar-toggle:hover {
+    background-color: var(--paio-row-selected);
+}
+
 .paio-sidebar-toggle:focus {
     outline: none;
 }
@@ -42,6 +51,10 @@
 .paio-sidebar-toggle:focus-visible {
     outline: 2px solid var(--paio-nav-focus);
     outline-offset: -2px;
+}
+
+.paio-brand-institution .paio-sidebar-toggle:focus-visible {
+    outline-color: var(--paio-primary);
 }
 
 /* Takes the clicks beside the open sidebar, which would otherwise go to the page in a frame. */
@@ -81,6 +94,18 @@
         background-size: 4.125rem auto;
         height: 0.875rem;
         width: 3rem;
+    }
+
+    .paio-sidebar-icons .paio-brand-institution {
+        padding-inline: 0.25rem;
+    }
+
+    /* The whole logo, small: cutting it could leave half a letter. */
+    .paio-sidebar-icons .paio-institution-logo {
+        flex: 0 0 auto;
+        height: 2rem;
+        object-position: 50% 50%;
+        width: 3.5rem;
     }
 
     .paio-sidebar-icons .paio-sidebar-toggle {

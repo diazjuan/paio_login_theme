@@ -4,6 +4,9 @@
  *
  * The login page has its own colours in login.css, because the theme can be off there.
  *
+ * An institution with its own colours gets public/colors.php after this file. It replaces the colours of
+ * the menu, the primary actions and the page; see src/Institution/Palette.php.
+ *
  * @package OpenEMR\Modules\PahoLoginTheme
  * @license GNU General Public License 3
  */

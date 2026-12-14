@@ -1,7 +1,7 @@
 <?php
 
 /**
- * OPS branding of the login page. Works with the theme on or off.
+ * OPS branding of the login page, with the logo and colors of the institution. Works with the theme on or off.
  *
  * @package OpenEMR\Modules\PahoLoginTheme
  * @license GNU General Public License 3
@@ -13,6 +13,7 @@ use OpenEMR\Events\Core\TemplatePageEvent;
 use OpenEMR\Events\Core\TwigEnvironmentEvent;
 use OpenEMR\Modules\PahoLoginTheme\Core\Guard;
 use OpenEMR\Modules\PahoLoginTheme\Core\ModuleInfo;
+use OpenEMR\Modules\PahoLoginTheme\Institution\Institution;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 
 final class LoginBranding
@@ -62,6 +63,8 @@ final class LoginBranding
             // Lock the OPS logo regardless of per-site logo-manager settings.
             'primaryLogo' => $public . 'img/ops-logo.png',
             'displayPrimaryLogo' => true,
+            'paioInstitutionLogo' => Institution::logo(),
+            'paioColorsUrl' => Institution::colorsUrl(),
         ]);
         $event->setTwigTemplate(self::LOGIN_TEMPLATE);
     }

@@ -2,12 +2,12 @@
 PAHO OPS login theme.
 
 Reproduces the OPS login card: a blue band with the (locked) white OPS logo on
-top, an optional per-site logo below it, the tagline, then the standard login
+top, the logo of the institution below the band, the tagline, then the standard login
 form. The form fields are pulled from the core login partials so OpenEMR updates
 to the login logic still apply here.
 
-Variables come from interface/login/login.php; pahoLoginCssUrl and primaryLogo
-are injected by the module Bootstrap.
+Variables come from interface/login/login.php; pahoLoginCssUrl, primaryLogo,
+paioInstitutionLogo and paioColorsUrl come from src/Login/LoginBranding.php.
 
 @package OpenEMR\Modules\PahoLoginTheme
 @license GNU General Public License 3
@@ -17,6 +17,9 @@ are injected by the module Bootstrap.
 {% block css %}
     {{ parent() }}
     <link rel="stylesheet" href="{{ pahoLoginCssUrl|attr }}">
+    {% if paioColorsUrl %}
+        <link rel="stylesheet" href="{{ paioColorsUrl|attr }}">
+    {% endif %}
 {% endblock %}
 
 {% block content %}
@@ -33,6 +36,12 @@ are injected by the module Bootstrap.
                 <img src="{{ secondaryLogo|attr }}" class="paho-site-logo img-fluid" alt="">
             {% endif %}
         </div>
+
+        {% if paioInstitutionLogo %}
+            <div class="paho-login-institution">
+                <img src="{{ paioInstitutionLogo|attr }}" class="paho-institution-logo" alt="">
+            </div>
+        {% endif %}
 
         {% if displayTagline %}
             <div class="paho-login-tagline text-center">{{ tagline|text }}</div>

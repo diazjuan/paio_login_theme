@@ -1,14 +1,14 @@
 # PAHO OPS Login Theme
 
 OpenEMR custom module that brands the login screen (`interface/login/login.php`)
-with the **OPS logo and color palette**. It does **not** modify any OpenEMR core
+with the **OPS logo**, next to the logo and colors of the institution that uses it. It does **not** modify any OpenEMR core
 file: it uses core events, so it is update-safe and distributable to any OpenEMR 8.0 install.
 
 On OpenEMR 8.3.0 it also gives OpenEMR the PAIO theme: the menu as a sidebar in groups, a top bar
 with patient search, quick actions, and the PAIO colors on the main screen and inside the tabs. On
 any other version this part stays off and only the login branding shows.
 
-Version 1.2.0 adds the Clinical Dashboard, version 1.1.0 the theme. Version 1.0.0 had the login branding only.
+Version 1.3.0 adds the logo and colors of the institution, version 1.2.0 the Clinical Dashboard, version 1.1.0 the theme. Version 1.0.0 had the login branding only.
 
 ## Switch the theme on and off
 
@@ -24,10 +24,9 @@ Errors are written to the PHP error log with the prefix `[PAIO Theme]`.
 
 ## What is locked vs. customizable
 
-- **Locked (ships with the module):** the OPS logo, the blue band, the button and
-  accent colors. A site admin cannot remove these.
-- **Per-site (no code):** each site adds **its own logo** through OpenEMR's native
-  logo folder. It shows under the OPS logo.
+- **Locked (ships with the module):** the OPS logo on the login screen.
+- **Per institution (no code):** the logo at the top of the menu and on the login screen, the menu
+  color and the button color. Each OpenEMR instance has its own.
 
 ## Installation
 
@@ -37,16 +36,34 @@ Errors are written to the PHP error log with the prefix `[PAIO Theme]`.
    → **Enable**.
 4. Open the login page in a private window to confirm the OPS branding.
 
-## Add a site logo
+## Logo and colors of the institution
+
+**Administration > Config > PAIO Theme.** Log in again to see a change.
+
+| Setting | Effect |
+|---|---|
+| Institution logo | Replaces the OPS logo at the top of the menu, on white, and shows on the login screen below the OPS logo. SVG, PNG, JPG or WebP, up to 300 KB. Saved at once, without the Save button |
+| Menu color | Background of the menu and of the top of the login screen. Default `#0D204A` |
+| Button and highlight color | Buttons, links and the active menu entry. Default `#1F5FD0` |
+
+- With the default colors and no logo the theme looks as in version 1.2.0.
+- Menu and button text keeps a contrast of at least 4.5 to 1. A light button color is therefore shown
+  darker under white text, and a light menu gets black text.
+- The logo is the file `sites/<site>/documents/paio_login_theme/logo.<type>`. A module update keeps it.
+  To copy an instance with its look, copy this file and the settings `paio_menu_color` and
+  `paio_accent_color`.
+- The login screen has the logo and colors also when the theme is off.
+
+## Second logo in the band of the login screen
 
 1. Copy the logo to `sites/<site>/images/logos/core/login/secondary/` on the server, with the file
    name `logo`, for example `logo.png`. Keep one image in that folder.
 2. **Administration > Config > Login Page** > tick **Show Secondary Logo on Login**.
-3. It appears under the OPS logo.
+3. It appears under the OPS logo, inside the band. It is not the institution logo above.
 
 ## Main menu logo
 
-With the theme on, the sidebar shows the OPS logo of the login page in place of the OpenEMR logo. With
+With the theme on, the sidebar shows the institution logo, or without one the OPS logo of the login page, in place of the OpenEMR logo. With
 the sidebar as icons, only the word OPS of it shows. A site that
 set its own main menu logo (`sites/<site>/images/logos/core/menu/primary/`) or logo link
 (**Config > Branding**) sees it at the start of the top bar. Below 768 pixels of window width it is
@@ -62,7 +79,8 @@ use it. With other proportions, adjust `.paio-brand-logo` in `sidebar.css` and `
 ## Retuning colors
 
 - Login page: the `:root` variables at the top of `public/css/login.css`.
-- Theme: `public/css/variables.css`, the only theme stylesheet that holds color values.
+- Theme: `public/css/variables.css`, the only theme stylesheet that holds color values. The colors set in
+  Config replace part of them.
 
 ## How it works
 
@@ -72,6 +90,10 @@ use it. With other proportions, adjust `.paio-brand-logo` in `sidebar.css` and `
   `login/login.php` for `templates/login/paho_ops_login.html.twig` and locks `primaryLogo` to the
   bundled OPS asset. The template extends the core `login/base.html.twig` and includes the core
   login input partials, so OpenEMR's login form logic is unchanged.
+- `src/Institution/` holds the logo and colors of the institution. `Palette.php` makes all colors from
+  the two of Config, and `public/colors.php` prints them as a stylesheet. The colors are in its address,
+  so it needs no session. `Logo.php` keeps the file and accepts it by content, not by name.
+  `public/institution_logo.php` saves or removes it, for administrators only.
 - `src/Theme/ThemeState.php` decides if the theme is active: setting, tested version, `theme.off`.
 - `src/Area/Sidebar.php` shows the OpenEMR menu as a sidebar. `src/Theme/ShellTemplates.php` checks
   the templates in `templates-shell/` on each load of the main screen. If a template, stylesheet or

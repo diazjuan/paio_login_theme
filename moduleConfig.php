@@ -4,7 +4,7 @@
  * Help page of the module, opened from Manage Modules. Admin (super) access only.
  *
  * Changes nothing. It explains what the module does, how to switch the theme on and off, and how a
- * site adds its own logo to the login screen, with a link to preview that screen.
+ * site sets its own logo and colors, with a link to preview the login screen.
  *
  * @package OpenEMR\Modules\PahoLoginTheme
  * @license GNU General Public License 3
@@ -46,7 +46,7 @@ $loginUrl = $GLOBALS['webroot'] . '/interface/login/login.php?site=' . urlencode
     <h2><?php echo $t('PAHO OPS Login Theme'); ?></h2>
 
     <div class="alert alert-info">
-        <?php echo $t('This module gives the login screen the OPS logo and colors, which are fixed. It also gives OpenEMR the PAIO theme: menu on the left, top bar, colors and quick actions.'); ?>
+        <?php echo $t('This module gives the login screen the OPS logo, which is fixed, and the logo and colors of the institution. It also gives OpenEMR the PAIO theme: menu on the left, top bar, colors and quick actions.'); ?>
     </div>
 
     <h4><?php echo $t('PAIO Theme'); ?></h4>
@@ -56,11 +56,11 @@ $loginUrl = $GLOBALS['webroot'] . '/interface/login/login.php?site=' . urlencode
         <li><?php echo $t('If OpenEMR cannot be used, create an empty file named theme.off in the module folder. The theme is off from the next page load. Delete the file to switch it on again.'); ?></li>
     </ul>
 
-    <h4><?php echo $t('Add your own (site) logo'); ?></h4>
+    <h4><?php echo $t('Logo and colors of the institution'); ?></h4>
     <ol>
-        <li><?php echo $t('Copy your logo to the folder sites/default/images/logos/core/login/secondary on the server, with the file name logo, for example logo.png. If your site has another name, use it in place of default.'); ?></li>
-        <li><?php echo $t('In Administration > Config, switch on the secondary logo of the login page.'); ?></li>
-        <li><?php echo $t('Your logo appears under the OPS logo on the login screen.'); ?></li>
+        <li><?php echo $t('Go to Administration > Config > PAIO Theme, choose the logo file and save the logo.'); ?></li>
+        <li><?php echo $t('In the same section choose the menu color and the button color, and save Config.'); ?></li>
+        <li><?php echo $t('Log in again. The logo is at the top of the menu and on the login screen, below the OPS logo.'); ?></li>
     </ol>
 
     <p>
